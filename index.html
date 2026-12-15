@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -13,10 +12,10 @@
   --green2:#245744;
   --cream:#f6f2e9;
   --gold:#bd995b;
-  --red:#b52f35;
-  --red-light:#f5c5c5;
-  --free:#218447;
-  --free-light:#bce8c8;
+  --red:#741a20;
+  --red-light:#a92c35;
+  --free:#80c98d;
+  --free-light:#dff3e3;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,serif;background:var(--cream);color:#26352e}
@@ -142,12 +141,12 @@ h2{font-size:32px;color:var(--green);margin-top:0}
 }
 .day.available{
   background:var(--free-light);
-  color:#125c2c;
+  color:#235c31;
   border:2px solid var(--free)
 }
 .day.booked{
   background:var(--red-light);
-  color:#861b22;
+  color:#fff;
   border:2px solid var(--red)
 }
 .day.selected{
@@ -176,7 +175,6 @@ h2{font-size:32px;color:var(--green);margin-top:0}
 }
 .legend .free:before{background:var(--free)}
 .legend .busy:before{background:var(--red)}
-.legend .unknown:before{background:#eee9df;border:1px solid #aaa}
 .booking-search{
   display:flex;
   justify-content:center;
@@ -298,7 +296,6 @@ footer{background:#102a22;color:white;text-align:center;padding:22px}
       <div class="legend">
         <span class="free">Liber</span>
         <span class="busy">Ocupat</span>
-        <span class="unknown">Neselectat</span>
       </div>
 
       <div class="booking-search">
@@ -356,7 +353,6 @@ footer{background:#102a22;color:white;text-align:center;padding:22px}
         <div class="legend">
           <span class="free">Liber</span>
           <span class="busy">Ocupat</span>
-          <span class="unknown">Neselectat</span>
         </div>
 
         <p id="selected-count">Zile selectate: 0</p>
@@ -488,7 +484,9 @@ function createCalendar(container,date,adminMode){
 
   for(let day=1;day<=totalDays;day++){
     const key = dateKey(year,month,day);
-    const status = availability[key] || "unset";
+
+    /* Orice zi fără un statut salvat este considerată LIBERĂ */
+    const status = availability[key] || "available";
 
     const button = document.createElement("button");
     button.type = "button";
@@ -505,9 +503,7 @@ function createCalendar(container,date,adminMode){
       });
     }else{
       button.disabled = status !== "available";
-      if(status==="available") button.title = "Liber";
-      else if(status==="booked") button.title = "Ocupat";
-      else button.title = "Neselectat";
+      button.title = status==="booked" ? "Ocupat" : "Liber";
     }
 
     container.appendChild(button);
@@ -557,7 +553,6 @@ document.getElementById("check-dates").addEventListener("click",()=>{
   let current = new Date(start+"T12:00:00");
   const finalDate = new Date(end+"T12:00:00");
   let allAvailable = true;
-  let unknown = false;
 
   while(current<finalDate){
     const key = dateKey(current.getFullYear(),current.getMonth(),current.getDate());
@@ -567,16 +562,11 @@ document.getElementById("check-dates").addEventListener("click",()=>{
       break;
     }
 
-    if(availability[key]!=="available") unknown = true;
-
     current.setDate(current.getDate()+1);
   }
 
   if(!allAvailable){
     message.textContent = "Din păcate, perioada aleasă include zile ocupate.";
-    message.className = "error";
-  }else if(unknown){
-    message.textContent = "Nu avem încă disponibilitatea confirmată pentru toate zilele. Te rugăm să ne contactezi.";
     message.className = "error";
   }else{
     message.textContent = "Perioada pare disponibilă! Contactează-ne pentru confirmarea rezervării.";
