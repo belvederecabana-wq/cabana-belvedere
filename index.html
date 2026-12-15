@@ -53,9 +53,26 @@ h2{font-size:32px;color:var(--green);margin-top:0}
 .calendar-head h3{margin:0;color:var(--green);font-size:23px}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .weekday{font-weight:bold;padding:10px 0;color:var(--green);font-size:15px}
-.day{min-height:57px;border:2px solid #c9c1b2;border-radius:7px;background:#eee9df;color:#333;font-family:Georgia,serif;font-size:21px;font-weight:bold;box-shadow:0 2px 3px #00000010;transition:transform .15s,box-shadow .15s}
+.day{min-height:57px;border:2px solid #c9c1b2;border-radius:7px;background:#eee9df;color:#333;font-family:Georgia,serif;font-size:21px;font-weight:bold;box-shadow:0 2px 3px #00000010;transition:transform .15s,box-shadow .15s,background .15s}
 .day.available{background:var(--free-light);color:#235c31;border:2px solid var(--free)}
 .day.booked{background:var(--red-light);color:#fff;border:2px solid var(--red)}
+
+/* Evidențierea perioadei selectate */
+.day.in-range{
+  background:#f3e5c7;
+  color:#59451f;
+  border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px var(--gold);
+}
+.day.range-start,.day.range-end{
+  background:var(--gold);
+  color:white;
+  border:2px solid #8e6d37;
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+  position:relative;
+  z-index:1;
+}
 .day.selected{outline:3px solid var(--gold);outline-offset:2px;transform:scale(.96)}
 .day:disabled{opacity:1;cursor:default}
 .day:not(:disabled){cursor:pointer}
@@ -405,6 +422,23 @@ function addWeekdays(container){
   });
 }
 
+/* Verifică dacă o zi se află în perioada selectată */
+function getPublicRangeClass(key){
+  const start = $("checkin").value;
+  const end = $("checkout").value;
+
+  if(!start) return "";
+
+  if(key === start) return "range-start";
+  if(end && key === end) return "range-end";
+
+  if(end && key > start && key < end){
+    return "in-range";
+  }
+
+  return "";
+}
+
 function createCalendar(container,date,adminMode){
   container.innerHTML = "";
   addWeekdays(container);
@@ -432,14 +466,10 @@ function createCalendar(container,date,adminMode){
       if(selectedDate===key) button.classList.add("selected");
       button.addEventListener("click",()=>selectAdminDate(key));
     }else{
-      const checkin = $("checkin").value;
-      const checkout = $("checkout").value;
+      const rangeClass = getPublicRangeClass(key);
+      if(rangeClass) button.classList.add(rangeClass);
 
-      if(key===checkin || key===checkout){
-        button.classList.add("selected");
-      }
-
-      button.disabled = status === "booked";
+      button.disabled = status !== "available";
       button.addEventListener("click",()=>selectPublicDate(key));
     }
 
@@ -461,24 +491,25 @@ function renderAdminCalendar(){
     selectedDate ? "Zi selectată: "+formatDate(selectedDate) : "Nicio zi selectată.";
 }
 
+/* Selectarea perioadei prin apăsarea zilelor din calendar */
 function selectPublicDate(date){
   const checkin = $("checkin");
   const checkout = $("checkout");
   const message = $("availability-message");
 
-  message.textContent = "";
-  message.className = "";
-
-  if(!checkin.value || checkout.value || date<=checkin.value){
+  if(!checkin.value || checkout.value || date <= checkin.value){
     checkin.value = date;
     checkout.value = "";
-    renderPublicCalendar();
-    return;
+    message.textContent = "Ai ales sosirea: "+formatDate(date)+". Acum alege data plecării.";
+    message.className = "";
+  }else{
+    checkout.value = date;
+    message.textContent = "";
+    message.className = "";
+    $("check-dates").click();
   }
 
-  checkout.value = date;
   renderPublicCalendar();
-  $("check-dates").click();
 }
 
 function showAdminMessage(message,type=""){
@@ -646,6 +677,7 @@ $("admin-next").addEventListener("click",()=>{
   renderAdminCalendar();
 });
 
+/* Verificarea perioadei: zilele ocupate sunt cele cu status booked */
 $("check-dates").addEventListener("click",()=>{
   const start = $("checkin").value;
   const end = $("checkout").value;
@@ -673,7 +705,7 @@ $("check-dates").addEventListener("click",()=>{
   }
 
   if(!allAvailable){
-    message.textContent = "Din păcate, perioada aleasă include zile ocupate.";
+    message.textContent = "Din păcate, perioada aleasă include zile ocupate. Te rugăm să alegi alte date.";
     message.className = "error";
   }else{
     message.textContent = "Perioada pare disponibilă! Contactează-ne pentru confirmarea rezervării.";
@@ -681,8 +713,15 @@ $("check-dates").addEventListener("click",()=>{
   }
 });
 
+/* Actualizează evidențierea când datele sunt introduse manual */
 $("checkin").addEventListener("change",()=>{
-  $("checkout").value = "";
+  const start = $("checkin").value;
+  const end = $("checkout").value;
+
+  if(end && start && end<=start){
+    $("checkout").value = "";
+  }
+
   $("availability-message").textContent = "";
   $("availability-message").className = "";
   renderPublicCalendar();
