@@ -432,7 +432,15 @@ function createCalendar(container,date,adminMode){
       if(selectedDate===key) button.classList.add("selected");
       button.addEventListener("click",()=>selectAdminDate(key));
     }else{
-      button.disabled = status !== "available";
+      const checkin = $("checkin").value;
+      const checkout = $("checkout").value;
+
+      if(key===checkin || key===checkout){
+        button.classList.add("selected");
+      }
+
+      button.disabled = status === "booked";
+      button.addEventListener("click",()=>selectPublicDate(key));
     }
 
     container.appendChild(button);
@@ -451,6 +459,26 @@ function renderAdminCalendar(){
   createCalendar($("admin-calendar"),adminMonth,true);
   $("selected-count").textContent =
     selectedDate ? "Zi selectată: "+formatDate(selectedDate) : "Nicio zi selectată.";
+}
+
+function selectPublicDate(date){
+  const checkin = $("checkin");
+  const checkout = $("checkout");
+  const message = $("availability-message");
+
+  message.textContent = "";
+  message.className = "";
+
+  if(!checkin.value || checkout.value || date<=checkin.value){
+    checkin.value = date;
+    checkout.value = "";
+    renderPublicCalendar();
+    return;
+  }
+
+  checkout.value = date;
+  renderPublicCalendar();
+  $("check-dates").click();
 }
 
 function showAdminMessage(message,type=""){
@@ -569,10 +597,6 @@ async function saveBooking(){
 async function releaseDate(){
   if(!selectedDate) return;
 
-  if(!confirm("Sigur dorești să eliberezi această zi și să ștergi detaliile rezervării?")){
-    return;
-  }
-
   const button = $("release-date");
   button.disabled = true;
   showAdminMessage("Se eliberează ziua...");
@@ -598,11 +622,6 @@ async function releaseDate(){
   }finally{
     button.disabled = false;
   }
-}
-
-function renderMonthNavigation(){
-  renderPublicCalendar();
-  if(isAdmin) renderAdminCalendar();
 }
 
 $("public-prev").addEventListener("click",()=>{
@@ -645,7 +664,7 @@ $("check-dates").addEventListener("click",()=>{
   while(current<finalDate){
     const key = dateKey(current.getFullYear(),current.getMonth(),current.getDate());
 
-    if(availability[key] !== "available"){
+    if(availability[key] === "booked"){
       allAvailable = false;
       break;
     }
@@ -654,12 +673,25 @@ $("check-dates").addEventListener("click",()=>{
   }
 
   if(!allAvailable){
-    message.textContent = "Din păcate, perioada aleasă include zile ocupate sau date care nu sunt disponibile.";
+    message.textContent = "Din păcate, perioada aleasă include zile ocupate.";
     message.className = "error";
   }else{
     message.textContent = "Perioada pare disponibilă! Contactează-ne pentru confirmarea rezervării.";
     message.className = "success";
   }
+});
+
+$("checkin").addEventListener("change",()=>{
+  $("checkout").value = "";
+  $("availability-message").textContent = "";
+  $("availability-message").className = "";
+  renderPublicCalendar();
+});
+
+$("checkout").addEventListener("change",()=>{
+  $("availability-message").textContent = "";
+  $("availability-message").className = "";
+  renderPublicCalendar();
 });
 
 function showAdmin(){
