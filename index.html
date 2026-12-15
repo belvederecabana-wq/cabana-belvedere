@@ -557,40 +557,155 @@ footer{
 
     <div class="admin-panel">
 
+      <!-- AUTENTIFICARE -->
       <div id="login-area">
         <h3>Autentificare administrator</h3>
         <p>Introdu parola de administrator.</p>
-        <input type="password" id="admin-password" placeholder="Parola administrator">
-        <p><button class="btn btn-green" id="login-button" type="button">Autentificare</button></p>
-        <div id="login-message"></div>
+
+        <input
+          type="password"
+          id="admin-password"
+          placeholder="Parola administrator"
+          autocomplete="current-password"
+        >
+
+        <p>
+          <button class="btn btn-green" id="login-button" type="button">
+            Autentificare
+          </button>
+        </p>
+
+        <div id="login-message" role="status"></div>
       </div>
 
+      <!-- PANOU ADMINISTRATOR -->
       <div id="admin-area" class="hidden">
-        <p class="admin-note">Selectează una sau mai multe zile, apoi alege dacă sunt libere sau ocupate.</p>
 
+        <p class="admin-note">
+          Selectează o zi din calendar pentru a introduce sau modifica
+          detaliile rezervării. Zilele rezervate apar cu roșu,
+          iar zilele libere cu verde.
+        </p>
+
+        <!-- NAVIGARE LUNI -->
         <div class="calendar-head">
-          <button id="admin-prev" type="button">‹</button>
+          <button id="admin-prev" type="button" aria-label="Luna precedentă">
+            ‹
+          </button>
+
           <h3 id="admin-month"></h3>
-          <button id="admin-next" type="button">›</button>
+
+          <button id="admin-next" type="button" aria-label="Luna următoare">
+            ›
+          </button>
         </div>
 
+        <!-- CALENDAR ADMIN -->
         <div class="calendar-grid" id="admin-calendar"></div>
 
+        <!-- LEGENDĂ -->
         <div class="legend">
           <span class="free">Liber</span>
           <span class="busy">Ocupat</span>
         </div>
 
-        <p id="selected-count">Zile selectate: 0</p>
+        <p id="selected-count">Nicio zi selectată.</p>
 
-        <div class="admin-controls">
-          <button class="btn btn-green" id="mark-available" type="button">Marchează LIBER</button>
-          <button class="btn" id="mark-booked" type="button">Marchează OCUPAT</button>
-          <button class="btn" id="clear-selection" type="button">Șterge selecția</button>
+        <!-- FORMULAR REZERVARE -->
+        <div id="booking-editor" class="booking-editor hidden">
+
+          <h3>Detalii rezervare</h3>
+
+          <p id="booking-date-label"></p>
+
+          <label for="renter-name">
+            Numele clientului
+          </label>
+
+          <input
+            type="text"
+            id="renter-name"
+            placeholder="Introdu numele clientului"
+            autocomplete="off"
+          >
+
+          <label class="advance-check" for="advance-paid">
+            <input
+              type="checkbox"
+              id="advance-paid"
+            >
+            Avans achitat
+          </label>
+
+          <label for="advance-amount">
+            Valoare avans (lei)
+          </label>
+
+          <input
+            type="number"
+            id="advance-amount"
+            min="0"
+            step="0.01"
+            placeholder="Exemplu: 300"
+          >
+
+          <label for="booking-notes">
+            Observații
+          </label>
+
+          <textarea
+            id="booking-notes"
+            rows="4"
+            placeholder="Detalii suplimentare despre rezervare..."
+          ></textarea>
+
+          <!-- BUTOANE REZERVARE -->
+          <div class="admin-controls">
+
+            <button
+              class="btn btn-green"
+              id="save-booking"
+              type="button"
+            >
+              Salvează rezervarea
+            </button>
+
+            <button
+              class="btn"
+              id="release-date"
+              type="button"
+            >
+              Eliberează ziua
+            </button>
+
+          </div>
+
         </div>
 
-        <div id="admin-message"></div>
-        <button class="btn btn-green" id="logout-button" type="button">Deconectare</button>
+        <!-- MESAJ ADMIN -->
+        <div id="admin-message" role="status"></div>
+
+        <!-- ALTE ACȚIUNI -->
+        <div class="admin-controls">
+
+          <button
+            class="btn"
+            id="clear-selection"
+            type="button"
+          >
+            Închide formularul
+          </button>
+
+        </div>
+
+        <button
+          class="btn btn-green"
+          id="logout-button"
+          type="button"
+        >
+          Deconectare
+        </button>
+
       </div>
     </div>
   </section>
