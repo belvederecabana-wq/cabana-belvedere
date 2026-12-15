@@ -23,7 +23,7 @@
 
 html{
   scroll-behavior:smooth;
-  scroll-padding-top:110px;
+  scroll-padding-top:120px;
 }
 
 body{
@@ -34,7 +34,7 @@ body{
   overflow-x:hidden;
 }
 
-/* ANTET RESPONSIVE CU SIGLA MARE */
+/* MENIU SI SIGLA CENTRATA */
 header{
   position:sticky;
   top:0;
@@ -42,12 +42,13 @@ header{
   background:var(--green);
   color:white;
   padding:12px clamp(15px,4vw,65px);
-  min-height:78px;
+  min-height:82px;
   display:grid;
   grid-template-columns:1fr auto 1fr;
   align-items:center;
   gap:15px;
   overflow:visible;
+  isolation:isolate;
   transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease;
 }
 
@@ -67,27 +68,27 @@ header.scrolled{
   color:white;
   text-decoration:none;
   font-weight:bold;
-  text-shadow:0 2px 5px rgba(0,0,0,.35);
+  text-shadow:0 2px 5px rgba(0,0,0,.4);
   white-space:nowrap;
+  position:relative;
+  z-index:3;
 }
 
+/* SIGLA MARE, FIX PE CENTRUL ECRANULUI */
 .header-badge{
-  grid-column:2;
-  grid-row:1;
-  justify-self:center;
-  align-self:center;
-  display:block;
-  width:180px;
-  height:180px;
-  max-width:none;
-  object-fit:contain;
-  border-radius:50%;
   position:absolute;
   left:50%;
   top:50%;
   transform:translate(-50%,-50%);
-  z-index:1002;
-  filter:drop-shadow(0 3px 8px rgba(0,0,0,.3));
+  display:block;
+  width:260px;
+  height:260px;
+  max-width:none;
+  object-fit:contain;
+  object-position:center;
+  border-radius:50%;
+  z-index:5;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));
   pointer-events:none;
 }
 
@@ -97,7 +98,7 @@ nav{
   justify-self:end;
   text-align:right;
   position:relative;
-  z-index:1003;
+  z-index:3;
 }
 
 nav a{
@@ -110,9 +111,7 @@ nav a{
   white-space:nowrap;
 }
 
-nav a:hover{
-  color:#f0d7a6;
-}
+nav a:hover{color:#f0d7a6}
 
 header.scrolled nav a{
   display:inline-block;
@@ -125,11 +124,9 @@ header.scrolled nav a{
   text-shadow:none;
 }
 
-header.scrolled nav a:hover{
-  background:var(--gold);
-}
+header.scrolled nav a:hover{background:var(--gold)}
 
-/* FOTOGRAFIE PRINCIPALA */
+/* FOTOGRAFIA PRINCIPALA */
 .hero{
   min-height:85vh;
   width:100%;
@@ -588,8 +585,8 @@ button:disabled{cursor:wait;opacity:.7}
   }
 
   .header-badge{
-    width:145px;
-    height:145px;
+    width:210px;
+    height:210px;
   }
 
   .logo{
@@ -618,7 +615,7 @@ button:disabled{cursor:wait;opacity:.7}
     padding:9px 12px 10px;
     min-height:0;
     grid-template-columns:1fr auto 1fr;
-    grid-template-rows:75px auto;
+    grid-template-rows:78px auto;
     gap:5px 3px;
   }
 
@@ -640,12 +637,9 @@ button:disabled{cursor:wait;opacity:.7}
   }
 
   .header-badge{
-    grid-column:2;
-    grid-row:1;
-    width:125px;
-    height:125px;
-    top:38px;
-    transform:translate(-50%,-50%);
+    width:190px;
+    height:190px;
+    top:39px;
   }
 
   nav{
@@ -695,9 +689,7 @@ button:disabled{cursor:wait;opacity:.7}
     line-height:1.35;
   }
 
-  section{
-    padding:42px 5%;
-  }
+  section{padding:42px 5%}
 
   .intro{
     font-size:16px;
@@ -709,18 +701,10 @@ button:disabled{cursor:wait;opacity:.7}
     gap:12px;
   }
 
-  .feature{
-    padding:18px 9px;
-  }
+  .feature{padding:18px 9px}
 
-  .feature h3{
-    font-size:17px;
-  }
-
-  .feature p{
-    font-size:14px;
-  }
-
+  .feature h3{font-size:17px}
+  .feature p{font-size:14px}
   .feature-details img{height:125px}
 
   .gallery{
@@ -728,14 +712,9 @@ button:disabled{cursor:wait;opacity:.7}
     gap:12px;
   }
 
-  .gallery img{
-    height:230px;
-  }
+  .gallery img{height:230px}
 
-  .calendar-wrap{
-    padding:10px;
-  }
-
+  .calendar-wrap{padding:10px}
   .calendar-grid{gap:4px}
 
   .day{
@@ -767,21 +746,11 @@ button:disabled{cursor:wait;opacity:.7}
     align-items:stretch;
   }
 
-  .booking-search label{
-    width:100%;
-  }
+  .booking-search label{width:100%}
+  .booking-search input{width:100%}
 
-  .booking-search input{
-    width:100%;
-  }
-
-  .admin-controls{
-    margin:15px 0;
-  }
-
-  .admin-controls .btn{
-    flex:1 1 100%;
-  }
+  .admin-controls{margin:15px 0}
+  .admin-controls .btn{flex:1 1 100%}
 }
 
 /* TELEFOANE FOARTE INGUSTE */
@@ -789,13 +758,13 @@ button:disabled{cursor:wait;opacity:.7}
   header{
     padding-left:8px;
     padding-right:8px;
-    grid-template-rows:68px auto;
+    grid-template-rows:70px auto;
   }
 
   .header-badge{
-    width:108px;
-    height:108px;
-    top:34px;
+    width:165px;
+    height:165px;
+    top:35px;
   }
 
   .logo{font-size:12px}
