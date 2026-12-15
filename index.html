@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -12,12 +13,10 @@
   --green2:#245744;
   --cream:#f6f2e9;
   --gold:#bd995b;
-
-  /* Culori calendar: verde pentru liber, roșu pentru ocupat */
-  --free:#187a38;
-  --free-light:#aee8ba;
-  --red:#6f0010;
-  --red-light:#c8102e;
+  --red:#741a20;
+  --red-light:#a92c35;
+  --free:#80c98d;
+  --free-light:#dff3e3;
 }
 
 *{box-sizing:border-box}
@@ -65,10 +64,7 @@ nav a{
   padding:35px 20px
 }
 
-.hero-inner{
-  max-width:950px;
-  width:100%
-}
+.hero-inner{max-width:950px;width:100%}
 
 .hero img{
   width:100%;
@@ -79,15 +75,12 @@ nav a{
 }
 
 .hero h1{
-  font-size:58px;
+  font-size:52px;
   color:var(--green);
-  margin:25px 0 10px;
-  font-weight:bold
+  margin:25px 0 10px
 }
 
-.hero p{
-  font-size:19px
-}
+.hero p{font-size:19px}
 
 .btn{
   display:inline-block;
@@ -102,9 +95,7 @@ nav a{
   margin:6px
 }
 
-.btn-green{
-  background:var(--green)
-}
+.btn-green{background:var(--green)}
 
 section{
   padding:65px 8%;
@@ -124,27 +115,81 @@ h2{
   font-size:18px
 }
 
+/* PANOURI FACILITATI */
+
 .features{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
   gap:18px;
   max-width:950px;
-  margin:35px auto 0
+  margin:35px auto 0;
+  align-items:start
 }
 
 .feature{
+  position:relative;
   background:white;
   padding:25px 15px;
-  border-radius:5px;
-  box-shadow:0 3px 14px #0000000c
+  border-radius:7px;
+  box-shadow:0 3px 14px #0000000c;
+  cursor:pointer;
+  transition:box-shadow .3s,transform .3s;
+  overflow:hidden;
+  text-align:center
 }
 
-.feature span{
-  font-size:30px
+.feature:hover,
+.feature.open{
+  box-shadow:0 9px 25px #00000020;
+  transform:translateY(-3px)
 }
+
+.feature-icon{font-size:30px}
 
 .feature h3{
-  color:var(--green)
+  color:var(--green);
+  margin:12px 0 8px
+}
+
+.feature p{
+  margin:0;
+  line-height:1.5
+}
+
+.feature-details{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition:grid-template-rows .4s ease,opacity .35s ease,margin .35s ease;
+  margin-top:0
+}
+
+.feature-details-inner{
+  overflow:hidden;
+  min-height:0
+}
+
+.feature:hover .feature-details,
+.feature.open .feature-details,
+.feature:focus-within .feature-details{
+  grid-template-rows:1fr;
+  opacity:1;
+  margin-top:16px
+}
+
+.feature-details img{
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  display:block;
+  border-radius:5px
+}
+
+.feature-details p{
+  font-size:14px;
+  color:#555;
+  margin-top:10px;
+  line-height:1.5
 }
 
 .gallery{
@@ -162,9 +207,7 @@ h2{
   border-radius:4px
 }
 
-#calendar-section{
-  background:#fff
-}
+#calendar-section{background:#fff}
 
 .calendar-wrap{
   max-width:850px;
@@ -226,36 +269,27 @@ h2{
   transition:transform .15s,box-shadow .15s
 }
 
-/* Zile LIBERE: verde deschis, clar vizibil */
 .day.available{
   background:var(--free-light);
-  color:#10451f;
+  color:#235c31;
   border:2px solid var(--free)
 }
 
-/* Zile OCUPATE: roșu puternic, cu text alb */
 .day.booked{
   background:var(--red-light);
   color:#fff;
   border:2px solid var(--red)
 }
 
-/* Evidențiere pentru data selectată în administrare */
-.day:disabled{
-  opacity:1;
-  cursor:default
+.day.selected{
+  outline:3px solid var(--gold);
+  outline-offset:2px;
+  transform:scale(.96)
 }
 
-.day:not(:disabled){
-  cursor:pointer
-}
+.day:disabled{opacity:1;cursor:default}
+.day:not(:disabled){cursor:pointer}
 
-.day:not(:disabled):hover{
-  transform:scale(.96);
-  box-shadow:0 3px 8px #00000025
-}
-
-/* Legenda folosește exact aceleași culori ca zilele */
 .legend{
   display:flex;
   justify-content:center;
@@ -275,15 +309,8 @@ h2{
   vertical-align:middle
 }
 
-.legend .free:before{
-  background:var(--free-light);
-  border:2px solid var(--free)
-}
-
-.legend .busy:before{
-  background:var(--red-light);
-  border:2px solid var(--red)
-}
+.legend .free:before{background:var(--free)}
+.legend .busy:before{background:var(--red-light)}
 
 .booking-search{
   display:flex;
@@ -307,19 +334,14 @@ input{
   font:inherit
 }
 
-#availability-message{
-  font-weight:bold;
-  margin:15px
-}
+#availability-message{font-weight:bold;margin:15px}
 
 .contact{
   background:var(--green);
   color:white
 }
 
-.contact h2{
-  color:#fff
-}
+.contact h2{color:#fff}
 
 footer{
   background:#102a22;
@@ -338,68 +360,39 @@ footer{
   box-shadow:0 4px 20px #0000000c
 }
 
-.admin-panel input{
-  max-width:300px;
-  width:100%
+.admin-panel input{max-width:300px;width:100%}
+
+.admin-controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:20px
 }
 
-.admin-note{
-  font-size:15px;
-  color:#625f58;
-  line-height:1.7
-}
-
-.hidden{
-  display:none!important
-}
-
-.error{
-  color:#a22
-}
-
-.success{
-  color:#176b36
-}
+.admin-note{font-size:14px;color:#625f58}
+.hidden{display:none!important}
+.error{color:#a22}
+.success{color:#176b36}
 
 @media(max-width:600px){
-  header{
-    justify-content:center;
-    text-align:center
+  header{justify-content:center;text-align:center}
+  nav{width:100%}
+  nav a{margin:5px}
+  .hero h1{font-size:40px}
+  section{padding:45px 5%}
+  .calendar-wrap{padding:12px}
+  .calendar-grid{gap:5px}
+  .day{min-height:43px;font-size:17px;border-width:2px}
+  .weekday{font-size:12px}
+
+  .features{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px
   }
 
-  nav{
-    width:100%
-  }
-
-  nav a{
-    margin:5px
-  }
-
-  .hero h1{
-    font-size:40px
-  }
-
-  section{
-    padding:45px 5%
-  }
-
-  .calendar-wrap{
-    padding:12px
-  }
-
-  .calendar-grid{
-    gap:5px
-  }
-
-  .day{
-    min-height:43px;
-    font-size:17px;
-    border-width:2px
-  }
-
-  .weekday{
-    font-size:12px
-  }
+  .feature{padding:20px 10px}
+  .feature-details img{height:125px}
 }
 </style>
 </head>
@@ -408,7 +401,6 @@ footer{
 
 <header>
   <a class="logo" id="home-logo" href="/">CABANA BELVEDERE</a>
-
   <nav id="public-nav">
     <a href="#despre">Despre</a>
     <a href="#facilitati">Facilități</a>
@@ -422,20 +414,14 @@ footer{
   <div class="hero">
     <div class="hero-inner">
       <img src="main.jpg" alt="Cabana Belvedere">
-
       <h1>Cabana Belvedere</h1>
-
       <p>Un loc special pentru relaxare, liniște și momente frumoase.</p>
-
-      <a class="btn" href="https://wa.me/40753397243?text=Buna%20ziua!%20Doresc%20informatii%20despre%20o%20rezervare%20la%20Cabana%20Belvedere.">
-        Contactează-ne pe WhatsApp
-      </a>
+      <a class="btn" href="https://wa.me/40753397243?text=Buna%20ziua!%20Doresc%20informatii%20despre%20o%20rezervare%20la%20Cabana%20Belvedere.">Contactează-ne pe WhatsApp</a>
     </div>
   </div>
 
   <section id="despre">
     <h2>Bine ai venit la Cabana Belvedere</h2>
-
     <p class="intro">
       Descoperă un loc primitor în Piatra Neamț, unde te poți bucura de liniște,
       confort și timp de calitate alături de cei dragi. Cabana este potrivită
@@ -447,57 +433,84 @@ footer{
     <h2>Facilități</h2>
 
     <div class="features">
-      <div class="feature">
-        <span>🔥</span>
+
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🔥</span>
         <h3>Șemineu</h3>
         <p>Atmosferă caldă și primitoare.</p>
+        <div class="feature-details">
+          <div class="feature-details-inner">
+            <img data-facility-image="semineu" alt="Șemineul cabanei">
+            <p>Bucură-te de atmosfera relaxantă a șemineului.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="feature">
-        <span>🍽️</span>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🍽️</span>
         <h3>Bucătărie</h3>
         <p>Posibilitatea de a pregăti mesele preferate.</p>
+        <div class="feature-details">
+          <div class="feature-details-inner">
+            <img data-facility-image="bucatarie" alt="Bucătăria cabanei">
+            <p>Un spațiu pregătit pentru confortul tău.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="feature">
-        <span>🍖</span>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🍖</span>
         <h3>Grătar</h3>
         <p>Momente plăcute în aer liber.</p>
+        <div class="feature-details">
+          <div class="feature-details-inner">
+            <img data-facility-image="gratar" alt="Grătarul cabanei">
+            <p>Momente frumoase alături de cei dragi.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="feature">
-        <span>🌿</span>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🌿</span>
         <h3>Terasă</h3>
         <p>Relaxare și timp petrecut afară.</p>
+        <div class="feature-details">
+          <div class="feature-details-inner">
+            <img data-facility-image="terasa" alt="Terasa cabanei">
+            <p>Relaxează-te și bucură-te de aerul curat.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="feature">
-        <span>🚗</span>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🚗</span>
         <h3>Parcare</h3>
         <p>Parcare disponibilă pentru oaspeți.</p>
+        <div class="feature-details">
+          <div class="feature-details-inner">
+            <img data-facility-image="parcare" alt="Parcarea cabanei">
+            <p>Parcare pentru confortul și siguranța ta.</p>
+          </div>
+        </div>
       </div>
+
     </div>
   </section>
 
   <section>
     <h2>Galerie</h2>
-
     <div class="gallery">
       <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80" alt="Cabana în natură">
-
       <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80" alt="Casă în natură">
-
       <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80" alt="Interior rustic">
     </div>
   </section>
 
   <section id="calendar-section">
     <h2>Verifică disponibilitatea</h2>
-
     <p>Alege perioada dorită și verifică dacă zilele sunt disponibile.</p>
 
     <div class="calendar-wrap">
-
       <div class="calendar-head">
         <button id="public-prev" type="button">‹</button>
         <h3 id="public-month"></h3>
@@ -512,82 +525,48 @@ footer{
       </div>
 
       <div class="booking-search">
-        <label>
-          Data sosirii
+        <label>Data sosirii
           <input type="date" id="checkin">
         </label>
-
-        <label>
-          Data plecării
+        <label>Data plecării
           <input type="date" id="checkout">
         </label>
       </div>
 
-      <button class="btn btn-green" id="check-dates" type="button">
-        Verifică perioada
-      </button>
-
+      <button class="btn btn-green" id="check-dates" type="button">Verifică perioada</button>
       <div id="availability-message"></div>
     </div>
 
-    <a class="btn" href="https://wa.me/40753397243?text=Buna%20ziua!%20Doresc%20informatii%20despre%20o%20rezervare%20la%20Cabana%20Belvedere.">
-      Cere informații pe WhatsApp
-    </a>
+    <a class="btn" href="https://wa.me/40753397243?text=Buna%20ziua!%20Doresc%20informatii%20despre%20o%20rezervare%20la%20Cabana%20Belvedere.">Cere informații pe WhatsApp</a>
   </section>
 
   <section class="contact" id="contact">
     <h2>Contact</h2>
-
     <p>Cabana Belvedere – Piatra Neamț</p>
     <p>Telefon / WhatsApp: 0753 397 243</p>
-
-    <a class="btn" href="https://wa.me/40753397243">
-      Scrie-ne pe WhatsApp
-    </a>
-
-    <p>
-      <a style="color:white" href="https://www.tiktok.com/@cabana.belvedere" target="_blank" rel="noopener">
-        TikTok: @cabana.belvedere
-      </a>
-    </p>
+    <a class="btn" href="https://wa.me/40753397243">Scrie-ne pe WhatsApp</a>
+    <p><a style="color:white" href="https://www.tiktok.com/@cabana.belvedere" target="_blank" rel="noopener">TikTok: @cabana.belvedere</a></p>
   </section>
 
 </main>
 
-<!-- PANOU ADMINISTRATOR -->
-
 <main id="admin-page" class="hidden">
-
   <section>
     <h2>Administrare calendar</h2>
-
     <p>Cabana Belvedere</p>
 
     <div class="admin-panel">
 
       <div id="login-area">
         <h3>Autentificare administrator</h3>
-
         <p>Introdu parola de administrator.</p>
-
         <input type="password" id="admin-password" placeholder="Parola administrator">
-
-        <p>
-          <button class="btn btn-green" id="login-button" type="button">
-            Autentificare
-          </button>
-        </p>
-
+        <p><button class="btn btn-green" id="login-button" type="button">Autentificare</button></p>
         <div id="login-message"></div>
       </div>
 
       <div id="admin-area" class="hidden">
-
-        <p class="admin-note">
-          Apasă o dată pe o zi pentru a o marca OCUPAT (roșu).
-          Apasă din nou pe aceeași zi pentru a o marca LIBER (verde).
-          Modificările se salvează automat.
-        </p>
+        <p class="admin-note">Selectează una sau mai multe zile, apoi alege dacă sunt libere sau ocupate.</p>
 
         <div class="calendar-head">
           <button id="admin-prev" type="button">‹</button>
@@ -602,12 +581,16 @@ footer{
           <span class="busy">Ocupat</span>
         </div>
 
+        <p id="selected-count">Zile selectate: 0</p>
+
+        <div class="admin-controls">
+          <button class="btn btn-green" id="mark-available" type="button">Marchează LIBER</button>
+          <button class="btn" id="mark-booked" type="button">Marchează OCUPAT</button>
+          <button class="btn" id="clear-selection" type="button">Șterge selecția</button>
+        </div>
+
         <div id="admin-message"></div>
-
-        <button class="btn btn-green" id="logout-button" type="button">
-          Deconectare
-        </button>
-
+        <button class="btn btn-green" id="logout-button" type="button">Deconectare</button>
       </div>
     </div>
   </section>
@@ -618,8 +601,58 @@ footer{
 </footer>
 
 <script>
-const API = "https://calendar.belvedere-cabana.workers.dev";
 
+/* =========================================
+   FOTOGRAFII FACILITĂȚI
+   Modifică aici doar numele fișierelor.
+   Fotografiile se încarcă din folderul images.
+   ========================================= */
+
+const facilityImages = {
+  semineu: "images/semineu.jpg",
+  bucatarie: "images/bucatarie.jpg",
+  gratar: "images/gratar.jpg",
+  terasa: "images/terasa.jpg",
+  parcare: "images/parcare.jpg"
+};
+
+/* Încărcăm fotografiile în panouri */
+
+document.querySelectorAll("[data-facility-image]").forEach(img=>{
+  const name = img.dataset.facilityImage;
+  img.src = facilityImages[name] || "";
+});
+
+/* Deschidere panouri la atingere pe telefon */
+
+document.querySelectorAll(".feature").forEach(card=>{
+
+  card.addEventListener("click",event=>{
+    if(event.target.closest("a")) return;
+
+    const willOpen = !card.classList.contains("open");
+
+    document.querySelectorAll(".feature").forEach(other=>{
+      other.classList.remove("open");
+      other.setAttribute("aria-expanded","false");
+    });
+
+    if(willOpen){
+      card.classList.add("open");
+      card.setAttribute("aria-expanded","true");
+    }
+  });
+
+  card.addEventListener("keydown",event=>{
+    if(event.key==="Enter" || event.key===" "){
+      event.preventDefault();
+      card.click();
+    }
+  });
+
+});
+
+const API = "https://calendar.belvedere-cabana.workers.dev";
 const isAdmin = new URLSearchParams(location.search).has("admin");
 
 const publicPage = document.getElementById("public-page");
@@ -642,23 +675,13 @@ const monthNames = [
 const weekdays = ["Lu","Ma","Mi","Jo","Vi","Sâ","Du"];
 
 let publicMonth = new Date();
-publicMonth = new Date(
-  publicMonth.getFullYear(),
-  publicMonth.getMonth(),
-  1
-);
+publicMonth = new Date(publicMonth.getFullYear(),publicMonth.getMonth(),1);
 
 let adminMonth = new Date();
-adminMonth = new Date(
-  adminMonth.getFullYear(),
-  adminMonth.getMonth(),
-  1
-);
+adminMonth = new Date(adminMonth.getFullYear(),adminMonth.getMonth(),1);
 
 let availability = {};
-
-/* Evităm două salvări simultane pentru aceeași zi */
-const savingDates = new Set();
+let selectedDates = new Set();
 
 function dateKey(year,month,day){
   return year+"-"+String(month+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
@@ -668,21 +691,16 @@ function monthKey(date){
   return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
 }
 
-/* Citim disponibilitatea salvată în baza de date */
 async function loadMonth(date){
-
   const key = monthKey(date);
 
   try{
-
     const response = await fetch(API+"/api/availability?month="+key,{
       credentials:"include",
       cache:"no-store"
     });
 
-    if(!response.ok){
-      throw new Error("Eroare la citirea calendarului.");
-    }
+    if(!response.ok) throw new Error("Eroare la citirea calendarului.");
 
     const data = await response.json();
 
@@ -690,7 +708,6 @@ async function loadMonth(date){
       throw new Error("Formatul datelor calendarului nu este corect.");
     }
 
-    /* Înlocuim datele lunii cerute, păstrând celelalte luni */
     Object.keys(availability).forEach(dateKeyValue=>{
       if(dateKeyValue.startsWith(key+"-")){
         delete availability[dateKeyValue];
@@ -698,70 +715,41 @@ async function loadMonth(date){
     });
 
     data.dates.forEach(item=>{
-
-      if(item.date && (
-        item.status==="available" ||
-        item.status==="booked"
-      )){
+      if(item.date && (item.status==="available" || item.status==="booked")){
         availability[item.date] = item.status;
       }
-
     });
 
     renderPublicCalendar();
-
-    if(isAdmin){
-      renderAdminCalendar();
-    }
-
-    return true;
+    if(isAdmin) renderAdminCalendar();
 
   }catch(error){
-
     console.error(error);
-
     const message = document.getElementById("availability-message");
-
-    if(message){
-      message.textContent =
-        "Nu am putut încărca disponibilitatea. Te rugăm să ne contactezi pe WhatsApp.";
-    }
+    if(message) message.textContent =
+      "Nu am putut încărca disponibilitatea. Te rugăm să ne contactezi pe WhatsApp.";
 
     const adminMessage = document.getElementById("admin-message");
-
-    if(adminMessage){
-      adminMessage.textContent =
-        "Nu am putut încărca datele calendarului.";
-    }
-
-    return false;
+    if(adminMessage) adminMessage.textContent =
+      "Nu am putut încărca datele calendarului.";
   }
 }
 
 function addWeekdays(container){
-
   weekdays.forEach(day=>{
-
     const el = document.createElement("div");
-
     el.className = "weekday";
     el.textContent = day;
-
     container.appendChild(el);
-
   });
 }
 
-/* Construirea calendarului */
 function createCalendar(container,date,adminMode){
-
   container.innerHTML = "";
-
   addWeekdays(container);
 
   const year = date.getFullYear();
   const month = date.getMonth();
-
   const offset = (new Date(year,month,1).getDay()+6)%7;
   const totalDays = new Date(year,month+1,0).getDate();
 
@@ -770,280 +758,97 @@ function createCalendar(container,date,adminMode){
   }
 
   for(let day=1;day<=totalDays;day++){
-
     const key = dateKey(year,month,day);
-
-    /*
-      Toate zilele fără un statut salvat sunt considerate LIBERE.
-      Dacă o zi este marcată ocupată în baza de date, apare roșie.
-    */
     const status = availability[key] || "available";
 
     const button = document.createElement("button");
-
     button.type = "button";
     button.className = "day "+status;
     button.textContent = day;
 
     if(adminMode){
+      if(selectedDates.has(key)) button.classList.add("selected");
 
-      /*
-        ADMINISTRATOR:
-        Primul click = OCUPAT (roșu).
-        Al doilea click = LIBER (verde).
-        Salvarea se face automat în baza de date.
-      */
-
-      button.addEventListener("click",async()=>{
-
-        if(savingDates.has(key)){
-          return;
-        }
-
-        const previousStatus = availability[key] || "available";
-
-        const newStatus = previousStatus==="booked"
-          ? "available"
-          : "booked";
-
-        savingDates.add(key);
-
-        /* Actualizăm imediat culoarea în calendar */
-        availability[key] = newStatus;
-
+      button.addEventListener("click",()=>{
+        if(selectedDates.has(key)) selectedDates.delete(key);
+        else selectedDates.add(key);
         renderAdminCalendar();
-
-        const message = document.getElementById("admin-message");
-
-        message.textContent = "Se salvează modificarea...";
-        message.className = "";
-
-        try{
-
-          const response = await fetch(API+"/api/admin/availability",{
-            method:"POST",
-            headers:{
-              "Content-Type":"application/json"
-            },
-            credentials:"include",
-            body:JSON.stringify({
-              dates:[key],
-              status:newStatus
-            })
-          });
-
-          const data = await response.json();
-
-          if(!response.ok){
-            throw new Error(
-              data.error || "Nu s-a putut salva modificarea."
-            );
-          }
-
-          if(newStatus==="booked"){
-
-            message.textContent =
-              "Ziua "+key+" a fost marcată OCUPAT.";
-
-          }else{
-
-            message.textContent =
-              "Ziua "+key+" a fost marcată LIBER.";
-
-          }
-
-          message.className = "success";
-
-        }catch(error){
-
-          /* Dacă salvarea eșuează, revenim la culoarea anterioară */
-          availability[key] = previousStatus;
-
-          message.textContent =
-            error.message || "Eroare la salvarea modificării.";
-
-          message.className = "error";
-
-        }finally{
-
-          savingDates.delete(key);
-
-          renderAdminCalendar();
-
-        }
-
       });
-
     }else{
-
-      /*
-        CALENDAR PUBLIC:
-        Zilele libere sunt vizibile cu verde.
-        Zilele ocupate sunt vizibile cu roșu.
-        Vizitatorii nu pot modifica disponibilitatea.
-      */
-
       button.disabled = status !== "available";
-
-      button.title = status==="booked"
-        ? "Ocupat"
-        : "Liber";
-
+      button.title = status==="booked" ? "Ocupat" : "Liber";
     }
 
     container.appendChild(button);
-
   }
 }
 
 function renderPublicCalendar(){
-
   document.getElementById("public-month").textContent =
     monthNames[publicMonth.getMonth()]+" "+publicMonth.getFullYear();
 
-  createCalendar(
-    document.getElementById("public-calendar"),
-    publicMonth,
-    false
-  );
+  createCalendar(document.getElementById("public-calendar"),publicMonth,false);
 }
 
 function renderAdminCalendar(){
-
   document.getElementById("admin-month").textContent =
     monthNames[adminMonth.getMonth()]+" "+adminMonth.getFullYear();
 
-  createCalendar(
-    document.getElementById("admin-calendar"),
-    adminMonth,
-    true
-  );
+  createCalendar(document.getElementById("admin-calendar"),adminMonth,true);
+
+  document.getElementById("selected-count").textContent =
+    "Zile selectate: "+selectedDates.size;
 }
 
-/* Navigarea calendarului public */
 document.getElementById("public-prev").addEventListener("click",()=>{
-
   publicMonth.setMonth(publicMonth.getMonth()-1);
-
   renderPublicCalendar();
-
   loadMonth(publicMonth);
-
 });
 
 document.getElementById("public-next").addEventListener("click",()=>{
-
   publicMonth.setMonth(publicMonth.getMonth()+1);
-
   renderPublicCalendar();
-
   loadMonth(publicMonth);
-
 });
 
-/* Verificarea perioadei alese de vizitator */
-document.getElementById("check-dates").addEventListener("click",async()=>{
-
+document.getElementById("check-dates").addEventListener("click",()=>{
   const start = document.getElementById("checkin").value;
   const end = document.getElementById("checkout").value;
-
   const message = document.getElementById("availability-message");
 
   if(!start || !end || end<=start){
-
-    message.textContent =
-      "Alege o dată de sosire și o dată de plecare corecte.";
-
+    message.textContent = "Alege o dată de sosire și o dată de plecare corecte.";
     message.className = "error";
-
     return;
   }
 
   let current = new Date(start+"T12:00:00");
   const finalDate = new Date(end+"T12:00:00");
-
-  /*
-    Încărcăm toate lunile din perioada selectată.
-    Astfel verificăm și zilele ocupate din lunile
-    pe care vizitatorul nu le-a deschis în calendar.
-  */
-
-  let monthToLoad = new Date(
-    current.getFullYear(),
-    current.getMonth(),
-    1
-  );
-
-  const lastMonth = new Date(
-    finalDate.getFullYear(),
-    finalDate.getMonth(),
-    1
-  );
-
-  while(monthToLoad<=lastMonth){
-
-    message.textContent = "Se verifică disponibilitatea...";
-
-    const loaded = await loadMonth(monthToLoad);
-
-    if(!loaded){
-
-      message.textContent =
-        "Nu am putut verifica perioada. Te rugăm să ne contactezi.";
-
-      message.className = "error";
-
-      return;
-    }
-
-    monthToLoad.setMonth(monthToLoad.getMonth()+1);
-
-  }
-
   let allAvailable = true;
 
   while(current<finalDate){
-
-    const key = dateKey(
-      current.getFullYear(),
-      current.getMonth(),
-      current.getDate()
-    );
+    const key = dateKey(current.getFullYear(),current.getMonth(),current.getDate());
 
     if(availability[key]==="booked"){
-
       allAvailable = false;
       break;
-
     }
 
     current.setDate(current.getDate()+1);
-
   }
 
   if(!allAvailable){
-
-    message.textContent =
-      "Din păcate, perioada aleasă include zile ocupate.";
-
+    message.textContent = "Din păcate, perioada aleasă include zile ocupate.";
     message.className = "error";
-
   }else{
-
-    message.textContent =
-      "Perioada pare disponibilă! Contactează-ne pentru confirmarea rezervării.";
-
+    message.textContent = "Perioada pare disponibilă! Contactează-ne pentru confirmarea rezervării.";
     message.className = "success";
-
   }
-
 });
 
-/* Verificarea autentificării administratorului */
 async function checkAdmin(){
-
   try{
-
     const response = await fetch(API+"/api/admin/check",{
       credentials:"include",
       cache:"no-store"
@@ -1054,141 +859,143 @@ async function checkAdmin(){
     if(response.ok && data.authenticated){
       showAdmin();
     }
-
   }catch(error){
-
-    console.error(
-      "Verificarea sesiunii nu a reușit.",
-      error
-    );
-
+    console.error("Verificarea sesiunii nu a reușit.",error);
   }
 }
 
 function showAdmin(){
-
   document.getElementById("login-area").classList.add("hidden");
-
   document.getElementById("admin-area").classList.remove("hidden");
-
   renderAdminCalendar();
-
   loadMonth(adminMonth);
-
 }
 
-/* Autentificare administrator */
 document.getElementById("login-button").addEventListener("click",async()=>{
-
   const password = document.getElementById("admin-password").value;
-
   const message = document.getElementById("login-message");
 
   message.textContent = "Se verifică parola...";
 
   try{
-
     const response = await fetch(API+"/api/login",{
       method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
+      headers:{"Content-Type":"application/json"},
       credentials:"include",
       body:JSON.stringify({password})
     });
 
     const data = await response.json();
 
-    if(!response.ok){
-      throw new Error(data.error || "Parolă incorectă.");
-    }
+    if(!response.ok) throw new Error(data.error || "Parolă incorectă.");
 
     message.textContent = "Autentificare reușită.";
     message.className = "success";
-
     showAdmin();
 
   }catch(error){
-
-    message.textContent =
-      error.message || "Nu s-a putut face autentificarea.";
-
+    message.textContent = error.message || "Nu s-a putut face autentificarea.";
     message.className = "error";
-
   }
-
 });
 
 document.getElementById("admin-password").addEventListener("keydown",event=>{
-
-  if(event.key==="Enter"){
-    document.getElementById("login-button").click();
-  }
-
+  if(event.key==="Enter") document.getElementById("login-button").click();
 });
 
-/* Navigarea calendarului administratorului */
 document.getElementById("admin-prev").addEventListener("click",()=>{
-
   adminMonth.setMonth(adminMonth.getMonth()-1);
-
+  selectedDates.clear();
   renderAdminCalendar();
-
   loadMonth(adminMonth);
-
 });
 
 document.getElementById("admin-next").addEventListener("click",()=>{
-
   adminMonth.setMonth(adminMonth.getMonth()+1);
-
+  selectedDates.clear();
   renderAdminCalendar();
-
   loadMonth(adminMonth);
-
 });
 
-/* Deconectare administrator */
-document.getElementById("logout-button").addEventListener("click",async()=>{
+async function updateSelected(status){
+  const message = document.getElementById("admin-message");
+
+  if(selectedDates.size===0){
+    message.textContent = "Selectează mai întâi cel puțin o zi.";
+    message.className = "error";
+    return;
+  }
+
+  message.textContent = "Se salvează modificările...";
+  const dates = Array.from(selectedDates);
 
   try{
+    const response = await fetch(API+"/api/admin/availability",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      credentials:"include",
+      body:JSON.stringify({dates,status})
+    });
 
+    const data = await response.json();
+
+    if(!response.ok) throw new Error(data.error || "Nu s-au putut salva modificările.");
+
+    await loadMonth(adminMonth);
+
+    dates.forEach(dateValue=>{
+      availability[dateValue] = status;
+    });
+
+    selectedDates.clear();
+    renderAdminCalendar();
+
+    message.textContent = "Modificările au fost salvate și confirmate.";
+    message.className = "success";
+
+  }catch(error){
+    message.textContent = error.message || "Eroare la salvarea datelor.";
+    message.className = "error";
+  }
+}
+
+document.getElementById("mark-available").addEventListener("click",()=>{
+  updateSelected("available");
+});
+
+document.getElementById("mark-booked").addEventListener("click",()=>{
+  updateSelected("booked");
+});
+
+document.getElementById("clear-selection").addEventListener("click",()=>{
+  selectedDates.clear();
+  renderAdminCalendar();
+  document.getElementById("admin-message").textContent = "";
+});
+
+document.getElementById("logout-button").addEventListener("click",async()=>{
+  try{
     await fetch(API+"/api/logout",{
       method:"POST",
       credentials:"include"
     });
-
   }finally{
-
     document.getElementById("admin-area").classList.add("hidden");
-
     document.getElementById("login-area").classList.remove("hidden");
-
     document.getElementById("admin-password").value = "";
-
-    document.getElementById("login-message").textContent =
-      "Te-ai deconectat.";
-
+    document.getElementById("login-message").textContent = "Te-ai deconectat.";
   }
-
 });
 
-/* Pornirea paginii */
 if(isAdmin){
-
   checkAdmin();
-
   renderAdminCalendar();
-
 }else{
-
   renderPublicCalendar();
-
 }
 
 loadMonth(publicMonth);
 
 </script>
-
 </body>
 </html>
