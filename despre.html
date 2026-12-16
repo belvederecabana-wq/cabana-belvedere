@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -8,69 +7,181 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#183d32;--green2:#245744;--cream:#f6f2e9;--gold:#bd995b;--ink:#26342d}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-header{background:var(--green);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{color:#fff;text-decoration:none;font-family:'Playfair Display',serif;font-size:25px}
-nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#f6f2e9;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+:root{
+  --green:#183d32;
+  --green2:#245744;
+  --cream:#f6f2e9;
+  --gold:#bd995b;
+  --ink:#26342d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:145px}
+body{margin:0;padding-top:125px;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:clip}
+
+/* ANTET IDENTIC CU PAGINA PRINCIPALA */
+header{
+  position:fixed;top:0;left:0;width:100%;height:125px;min-height:125px;
+  padding:12px clamp(15px,4vw,65px);display:flex;align-items:center;
+  justify-content:space-between;gap:20px;background:var(--green);color:white;
+  z-index:1000;overflow:visible;isolation:isolate;
+  box-shadow:0 3px 16px rgba(0,0,0,.2);
+  transition:background .5s ease,box-shadow .5s ease;
+}
+.logo{display:none}
+.header-badge-link{display:contents}
+.header-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:block;width:1100px;height:1100px;max-width:none;object-fit:contain;
+  border-radius:50%;z-index:1002;pointer-events:auto;cursor:pointer;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.38));margin-top:125px;
+  transition:opacity .5s ease,filter .5s ease;
+}
+#public-nav{width:100%;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1003}
+.nav-side{display:flex;align-items:center;gap:clamp(10px,2vw,30px);width:40%}
+.nav-left{justify-content:flex-start}.nav-right{justify-content:flex-end}
+nav a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  padding:12px 19px;color:white;text-decoration:none;font-family:Arial,sans-serif;
+  font-size:clamp(13px,1.15vw,16px);font-weight:600;letter-spacing:.4px;
+  white-space:nowrap;border:1px solid rgba(255,255,255,.25);border-radius:30px;
+  background:rgba(255,255,255,.08);box-shadow:0 3px 9px rgba(0,0,0,.15);
+  transition:opacity .5s ease,background .5s ease,border-color .5s ease,box-shadow .5s ease,transform .25s ease;
+}
+nav a:hover{color:white;background:var(--gold);border-color:var(--gold);transform:translateY(-4px);box-shadow:0 9px 22px rgba(0,0,0,.3)}
+header.scrolled{background:rgba(24,61,50,.18);box-shadow:0 2px 10px rgba(0,0,0,.10)}
+header.scrolled .header-badge{opacity:.65;filter:drop-shadow(0 5px 12px rgba(0,0,0,.3))}
+header.scrolled nav a{opacity:.50;background:rgba(24,61,50,.35);border-color:rgba(255,255,255,.18);box-shadow:0 3px 8px rgba(0,0,0,.10)}
+header:not(.scrolled){background:var(--green);box-shadow:0 3px 16px rgba(0,0,0,.2)}
+header:not(.scrolled) .header-badge,header:not(.scrolled) nav a{opacity:1}
+header.scrolled nav a{background:rgba(24,61,50,.9);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+header.scrolled nav a:hover{background:var(--gold)}
+.home-corner{
+  position:fixed;left:20px;bottom:20px;z-index:2000;width:50px;height:50px;
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;color:#fff;background:linear-gradient(135deg,#245744,#102a22);
+  box-shadow:0 6px 20px rgba(0,0,0,.3);text-decoration:none;font-family:Arial,sans-serif;
+  font-size:27px;font-weight:bold;line-height:1;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.home-corner:hover{transform:translateY(-3px);background:var(--gold);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.home-corner:active{transform:scale(.96)}
+
+/* CONTINUT PAGINA DESPRE */
 .hero{min-height:440px;background:linear-gradient(90deg,rgba(12,35,27,.76),rgba(12,35,27,.12)),url('images/main.jpg') center/cover;display:flex;align-items:center;padding:70px 9%;color:white}
-.hero div{max-width:650px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
-h1,h2{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:15px 0}h2{font-size:clamp(30px,4vw,46px);color:var(--green);margin:0 0 20px}
+.hero div{max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:15px 0}
+h2{font-size:clamp(30px,4vw,46px);color:var(--green);margin:0 0 20px}
 .hero p{font-size:18px;line-height:1.8;max-width:560px}
-section{padding:80px 9%}.intro{max-width:850px;margin:auto;text-align:center}.intro p,.copy p{font-size:16px;line-height:1.9;color:#58635c}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.split img{width:100%;height:420px;object-fit:cover;border-radius:4px}
+section{padding:80px 9%}
+.intro{max-width:850px;margin:auto;text-align:center}
+.intro p,.copy p{font-size:16px;line-height:1.9;color:#58635c}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.split img{width:100%;height:420px;object-fit:cover;border-radius:4px}
 .quote{background:var(--green);color:var(--cream);text-align:center;padding:70px 10%;font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,38px);line-height:1.5}
 .btn{display:inline-block;background:var(--gold);color:#172e25;text-decoration:none;padding:14px 24px;margin-top:15px;font-weight:700;border-radius:2px}
 footer{background:#102b22;color:#e9e3d6;padding:35px 9%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
-@media(max-width:700px){header{flex-direction:column}.split{grid-template-columns:1fr}.split img{height:300px}section{padding:55px 7%}.hero{min-height:390px;padding:55px 7%}}
+footer a{color:#e9e3d6}
+
+@media(min-width:951px){
+  .nav-side{width:46%;gap:clamp(38px,4.5vw,65px);justify-content:center}
+  nav a{min-width:215px;padding:17px 36px;font-size:17px}
+}
+@media(min-width:601px) and (max-width:950px){
+  body{padding-top:110px}
+  header{height:110px;min-height:110px;padding:10px 3%;gap:8px}
+  .header-badge{width:350px;height:350px}
+  .nav-side{width:42%;gap:7px}
+  nav a{min-height:42px;padding:10px 12px;font-size:12px}
+}
+@media(max-width:700px){
+  .split{grid-template-columns:1fr}
+  .split img{height:300px}
+  section{padding:55px 7%}
+  .hero{min-height:390px;padding:55px 7%}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:105px}
+  body{padding-top:90px}
+  header{min-height:90px;height:90px;padding:5px 9px;align-items:center}
+  .header-badge{width:550px;height:550px;top:50%;margin-top:60px}
+  #public-nav{align-items:center;gap:4px}
+  .nav-side{width:42%;display:flex;flex-direction:row;align-items:center;gap:5px}
+  .nav-left{justify-content:flex-start}.nav-right{justify-content:flex-end}
+  nav a{min-height:34px;width:auto;max-width:100%;padding:7px 8px;font-size:10px;letter-spacing:0;border-radius:22px;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.2)}
+  header.scrolled nav a{padding:7px 8px}
+  .home-corner{left:12px;bottom:12px;width:44px;height:44px;font-size:24px}
+}
+@media(max-width:370px){
+  .nav-side{gap:3px}
+  nav a{font-size:9px;padding:6px 5px;min-height:31px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header>
-<a class="logo" href="index.html">CABANA BELVEDERE</a>
-<nav>
-<a href="index.html">Acasă</a><a href="despre.html">Despre</a><a href="facilitati.html">Facilități</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a>
-</nav>
+<header id="site-header">
+  <a class="logo" href="/">CABANA BELVEDERE</a>
+  <a class="header-badge-link" href="/" aria-label="Mergi la pagina principală">
+    <img class="header-badge" src="images/sigla.png" alt="Sigla Cabana Belvedere">
+  </a>
+  <nav id="public-nav">
+    <div class="nav-side nav-left">
+      <a href="despre.html">Despre</a>
+      <a href="index.html#calendar-section">Calendar</a>
+    </div>
+    <div class="nav-side nav-right">
+      <a href="facilitati.html">Galerie foto</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
 </header>
+<a class="home-corner" href="/" aria-label="Înapoi la pagina principală" title="Pagina principală">↖</a>
 
 <div class="hero">
-<div>
-<div class="eyebrow">Bine ai venit la Belvedere</div>
-<h1>Un loc în care<br>te reconectezi cu natura.</h1>
-<p>Lasă agitația deoparte și bucură-te de liniște, aer curat și momente petrecute alături de cei dragi.</p>
-<a class="btn" href="index.html#calendar-section">Verifică disponibilitatea</a>
-</div>
+  <div>
+    <div class="eyebrow">Bine ai venit la Belvedere</div>
+    <h1>Un loc în care<br>te reconectezi cu natura.</h1>
+    <p>Lasă agitația deoparte și bucură-te de liniște, aer curat și momente petrecute alături de cei dragi.</p>
+    <a class="btn" href="index.html#calendar-section">Verifică disponibilitatea</a>
+  </div>
 </div>
 
 <section>
-<div class="intro">
-<div class="eyebrow">Povestea noastră</div>
-<h2>Mai mult decât un loc de cazare</h2>
-<p>Cabana Belvedere este locul potrivit pentru o pauză de la ritmul agitat al zilelor obișnuite. Ne dorim ca fiecare oaspete să se simtă binevenit, să se bucure de timpul petrecut aici și să plece cu amintiri frumoase.</p>
-<p>Fie că vii pentru un weekend relaxant, pentru timp cu familia sau pentru o întâlnire cu prietenii, aici ai ocazia să încetinești ritmul și să te bucuri de lucrurile simple.</p>
-</div>
+  <div class="intro">
+    <div class="eyebrow">Povestea noastră</div>
+    <h2>Mai mult decât un loc de cazare</h2>
+    <p>Cabana Belvedere este locul potrivit pentru o pauză de la ritmul agitat al zilelor obișnuite. Ne dorim ca fiecare oaspete să se simtă binevenit, să se bucure de timpul petrecut aici și să plece cu amintiri frumoase.</p>
+    <p>Fie că vii pentru un weekend relaxant, pentru timp cu familia sau pentru o întâlnire cu prietenii, aici ai ocazia să încetinești ritmul și să te bucuri de lucrurile simple.</p>
+  </div>
 </section>
 
 <section class="split">
-<img src="images/main.jpg" alt="Cabana Belvedere">
-<div class="copy">
-<div class="eyebrow">Timp pentru tine</div>
-<h2>Natura îți oferă ritmul potrivit</h2>
-<p>Dimineți liniștite, seri petrecute la povești și clipe în care nu trebuie să te grăbești nicăieri. Acestea sunt lucrurile care fac o escapadă memorabilă.</p>
-<p>Am pregătit spațiul astfel încât să te poți bucura de confort și de timpul petrecut împreună cu oamenii importanți din viața ta.</p>
-<a class="btn" href="facilitati.html">Descoperă facilitățile</a>
-</div>
+  <img src="images/main.jpg" alt="Cabana Belvedere">
+  <div class="copy">
+    <div class="eyebrow">Timp pentru tine</div>
+    <h2>Natura îți oferă ritmul potrivit</h2>
+    <p>Dimineți liniștite, seri petrecute la povești și clipe în care nu trebuie să te grăbești nicăieri. Acestea sunt lucrurile care fac o escapadă memorabilă.</p>
+    <p>Am pregătit spațiul astfel încât să te poți bucura de confort și de timpul petrecut împreună cu oamenii importanți din viața ta.</p>
+    <a class="btn" href="facilitati.html">Descoperă facilitățile</a>
+  </div>
 </section>
 
 <div class="quote">„Uneori, tot ce ai nevoie este să schimbi priveliștea și să-ți dai timp să respiri.”</div>
 
 <section class="intro">
-<div class="eyebrow">Planifică-ți escapada</div>
-<h2>Te așteptăm la Cabana Belvedere</h2>
-<p>Alege perioada dorită și verifică disponibilitatea direct în calendarul nostru.</p>
-<a class="btn" href="index.html#calendar-section">Vezi calendarul</a>
+  <div class="eyebrow">Planifică-ți escapada</div>
+  <h2>Te așteptăm la Cabana Belvedere</h2>
+  <p>Alege perioada dorită și verifică disponibilitatea direct în calendarul nostru.</p>
+  <a class="btn" href="index.html#calendar-section">Vezi calendarul</a>
 </section>
 
-<footer><span>© Cabana Belvedere</span><span>Un loc pentru liniște și momente frumoase.</span><a href="contact.html" style="color:#e9e3d6">Contact</a></footer>
+<footer><span>© Cabana Belvedere</span><span>Un loc pentru liniște și momente frumoase.</span><a href="contact.html">Contact</a></footer>
+<script>
+const siteHeader=document.getElementById('site-header');
+function updateHeader(){siteHeader.classList.toggle('scrolled',window.scrollY>40)}
+window.addEventListener('scroll',updateHeader,{passive:true});
+updateHeader();
+</script>
 </body>
 </html>
