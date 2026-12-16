@@ -77,7 +77,7 @@ header.scrolled{
   z-index:1002;
   pointer-events:none;
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.38));
-  margin-top: 245px;
+  margin-top:245px;
 }
 
 #public-nav{
@@ -696,22 +696,24 @@ button:disabled{cursor:wait;opacity:.7}
     gap:4px;
   }
 
+  /* BUTOANELE STAU ORIZONTAL, DE O PARTE SI DE ALTA A SIGLEI */
   .nav-side{
     width:42%;
     display:flex;
-    flex-direction:column;
+    flex-direction:row;
+    align-items:center;
     gap:5px;
   }
 
-  .nav-left{align-items:flex-start}
-  .nav-right{align-items:flex-end}
+  .nav-left{justify-content:flex-start}
+  .nav-right{justify-content:flex-end}
 
   nav a{
     min-height:34px;
     width:auto;
     max-width:100%;
-    padding:7px 9px;
-    font-size:11px;
+    padding:7px 8px;
+    font-size:10px;
     letter-spacing:0;
     border-radius:22px;
     white-space:nowrap;
@@ -719,7 +721,7 @@ button:disabled{cursor:wait;opacity:.7}
   }
 
   header.scrolled nav a{
-    padding:7px 9px;
+    padding:7px 8px;
   }
 
   .hero{
@@ -823,11 +825,18 @@ button:disabled{cursor:wait;opacity:.7}
     height:225px;
   }
 
-  .nav-side{width:43%;gap:4px}
+  /* PASTRAM BUTOANELE PE ORIZONTALA SI PE ECRANE INGUSTE */
+  .nav-side{
+    width:43%;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:3px;
+  }
 
   nav a{
-    font-size:10px;
-    padding:6px 7px;
+    font-size:9px;
+    padding:6px 5px;
     min-height:31px;
   }
 
@@ -906,7 +915,7 @@ button:disabled{cursor:wait;opacity:.7}
         <span class="feature-icon">🔥</span><h3>Șemineu</h3>
         <p>Atmosferă caldă și primitoare.</p>
         <div class="feature-details"><div class="feature-details-inner">
-          <img data-facility-image="images/semineu" alt="Șemineul cabanei">
+          <img data-facility-image="semineu" alt="Șemineul cabanei">
           <p>Bucură-te de atmosfera relaxantă a șemineului.</p>
         </div></div>
       </div>
@@ -915,7 +924,7 @@ button:disabled{cursor:wait;opacity:.7}
         <span class="feature-icon">🍽️</span><h3>Bucătărie</h3>
         <p>Posibilitatea de a pregăti mesele preferate.</p>
         <div class="feature-details"><div class="feature-details-inner">
-          <img data-facility-image="images/bucatarie" alt="Bucătăria cabanei">
+          <img data-facility-image="bucatarie" alt="Bucătăria cabanei">
           <p>Un spațiu pregătit pentru confortul tău.</p>
         </div></div>
       </div>
@@ -924,7 +933,7 @@ button:disabled{cursor:wait;opacity:.7}
         <span class="feature-icon">🍖</span><h3>Grătar</h3>
         <p>Momente plăcute în aer liber.</p>
         <div class="feature-details"><div class="feature-details-inner">
-          <img data-facility-image="images/gratar" alt="Grătarul cabanei">
+          <img data-facility-image="gratar" alt="Grătarul cabanei">
           <p>Momente frumoase alături de cei dragi.</p>
         </div></div>
       </div>
@@ -933,7 +942,7 @@ button:disabled{cursor:wait;opacity:.7}
         <span class="feature-icon">🌿</span><h3>Terasă</h3>
         <p>Relaxare și timp petrecut afară.</p>
         <div class="feature-details"><div class="feature-details-inner">
-          <img data-facility-image="images/terasa" alt="Terasa cabanei">
+          <img data-facility-image="terasa" alt="Terasa cabanei">
           <p>Relaxează-te și bucură-te de aerul curat.</p>
         </div></div>
       </div>
@@ -942,7 +951,7 @@ button:disabled{cursor:wait;opacity:.7}
         <span class="feature-icon">🚗</span><h3>Parcare</h3>
         <p>Parcare disponibilă pentru oaspeți.</p>
         <div class="feature-details"><div class="feature-details-inner">
-          <img data-facility-image="images/parcare" alt="Parcarea cabanei">
+          <img data-facility-image="parcare" alt="Parcarea cabanei">
           <p>Parcare pentru confortul și siguranța ta.</p>
         </div></div>
       </div>
