@@ -977,6 +977,86 @@ header:not(.scrolled) nav a{
     display:none !important;
   }
 }
+  /* FACILITATI - 3 PE RAND, CARDURI PATRATE */
+@media(max-width:600px){
+
+  .features{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:9px !important;
+    width:100%;
+  }
+
+  .feature{
+    aspect-ratio:1 / 1;
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    padding:7px 4px !important;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+  }
+
+  .feature-icon{
+    font-size:23px !important;
+    line-height:1.2;
+    margin-bottom:5px;
+  }
+
+  .feature h3{
+    font-size:12px !important;
+    line-height:1.2;
+    margin:3px 0 !important;
+    overflow-wrap:anywhere;
+  }
+
+  .feature p{
+    display:none;
+  }
+
+  .feature-static{
+    cursor:default;
+  }
+
+  .feature-static::before{
+    display:none;
+  }
+
+  .feature-static h3,
+  .feature-static .feature-icon{
+    color:white;
+    text-shadow:0 2px 6px rgba(0,0,0,.8);
+  }
+}
+
+/* CARDURI NOI PE PC */
+.feature-static{
+  cursor:default;
+}
+
+.feature-static:hover{
+  transform:none;
+}
+  /* BUTON X PERFECT ROTUND */
+.facility-lightbox-close{
+  width:46px !important;
+  height:46px !important;
+  min-width:46px !important;
+  min-height:46px !important;
+  aspect-ratio:1 / 1;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  border-radius:50% !important;
+  box-sizing:border-box;
+  line-height:1 !important;
+  font-size:30px;
+  appearance:none;
+  -webkit-appearance:none;
+}
 </style>
 </head>
 <body>
@@ -1088,6 +1168,36 @@ header:not(.scrolled) nav a{
           <p>Parcare pentru confortul și siguranța ta.</p>
         </div></div>
       </div>
+      <!-- FACILITATI NOI -->
+<div class="feature feature-static">
+  <span class="feature-icon">📺</span>
+  <h3>TV Smart</h3>
+</div>
+
+<div class="feature feature-static">
+  <span class="feature-icon">🧊</span>
+  <h3>Minifrigider</h3>
+</div>
+
+<div class="feature feature-static">
+  <span class="feature-icon">🪑</span>
+  <h3>Leagăn</h3>
+</div>
+
+<div class="feature feature-static">
+  <span class="feature-icon">🚿</span>
+  <h3>Baie cu cabină de duș</h3>
+</div>
+
+<div class="feature feature-static">
+  <span class="feature-icon">🛏️</span>
+  <h3>Pat matrimonial la etaj</h3>
+</div>
+
+<div class="feature feature-static">
+  <span class="feature-icon">🛋️</span>
+  <h3>Canapea extensibilă la parter</h3>
+</div>
     </div>
     <a class="btn" href="facilitati.html">Vezi toate facilitățile</a>
   </section>
