@@ -64,8 +64,25 @@ header{
 }
 
 header.scrolled{
-  background:var(--green);
-  box-shadow:0 3px 16px rgba(0,0,0,.25);
+ /* SIGLA SE ESTOMPEAZĂ LA DERULARE */
+header.scrolled .header-badge{
+  opacity:.22;
+  transform:translate(-50%,-50%) scale(.85);
+  transition:opacity .4s ease,transform .4s ease;
+}
+
+/* BUTOANE MAI LIZIBILE */
+header.scrolled nav a{
+  color:#fff;
+  background:rgba(16,42,34,.86);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+header.scrolled nav a:hover{
+  background:var(--gold);
+  border-color:var(--gold);
 }
 
 .logo{display:none}
@@ -85,6 +102,8 @@ header.scrolled{
   pointer-events:none;
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.38));
   margin-top:145px;
+  opacity:1;
+  transition:opacity .4s ease,transform .4s ease;
 }
 
 #public-nav{
@@ -174,25 +193,63 @@ header.scrolled nav a:hover{background:var(--gold)}
 button{-webkit-tap-highlight-color:transparent}
 
 /* MUZICA */
-.music-button{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:2000;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:13px 19px;
-  border:1px solid rgba(255,255,255,.3);
-  border-radius:40px;
-  color:white;
-  background:linear-gradient(135deg,#245744,#102a22);
-  font-family:Arial,sans-serif;
-  font-size:14px;
-  font-weight:bold;
-  box-shadow:0 6px 20px rgba(0,0,0,.3);
-  cursor:pointer;
-  transition:transform .2s,box-shadow .2s,background .2s;
+const backgroundMusic = document.getElementById("background-music");
+const musicToggle = document.getElementById("music-toggle");
+const musicLabel = document.getElementById("music-label");
+const musicIcon = document.getElementById("music-icon");
+
+let musicPlaying = false;
+let autoMusicAttempted = false;
+
+async function startMusic(){
+  try{
+    backgroundMusic.volume = 0.35;
+    await backgroundMusic.play();
+
+    musicPlaying = true;
+    musicLabel.textContent = "Oprește muzica";
+    musicIcon.textContent = "♫";
+    musicToggle.setAttribute("aria-label","Oprește muzica");
+
+    return true;
+  }catch(error){
+    console.log("Browserul nu a permis pornirea automată a muzicii.");
+    return false;
+  }
+}
+
+/* PORNIRE LA PRIMA DERULARE */
+window.addEventListener("scroll",()=>{
+  if(!isAdmin && !autoMusicAttempted && window.scrollY > 40){
+    autoMusicAttempted = true;
+    startMusic();
+  }
+},{passive:true});
+
+musicToggle.addEventListener("click",async()=>{
+  if(!musicPlaying){
+    const success = await startMusic();
+
+    if(!success){
+      musicLabel.textContent = "Încearcă din nou";
+    }
+  }else{
+    backgroundMusic.pause();
+    musicPlaying = false;
+    musicLabel.textContent = "Pornește muzica";
+    musicIcon.textContent = "♫";
+    musicToggle.setAttribute("aria-label","Pornește muzica");
+  }
+});
+
+backgroundMusic.addEventListener("ended",()=>{
+  musicPlaying = false;
+  musicLabel.textContent = "Pornește muzica";
+  musicIcon.textContent = "♫";
+});
+
+if(isAdmin){
+  musicToggle.classList.add("hidden");
 }
 
 .music-button:hover{
@@ -952,7 +1009,7 @@ button:disabled{cursor:wait;opacity:.7}
 </main>
 
 <footer>© 2026 Cabana Belvedere | Piatra Neamț</footer>
-
+<script>
 const API = "https://calendar.belvedere-cabana.workers.dev";
 const isAdmin = new URLSearchParams(location.search).has("admin");
 
