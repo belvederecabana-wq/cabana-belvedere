@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie foto | Cabana Belvedere</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#183d32;--cream:#f6f2e9;--gold:#bd995b;--ink:#26342d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{background:var(--green);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{color:white;text-decoration:none;font:25px 'Playfair Display',serif}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--cream);text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+.hero{padding:85px 8%;text-align:center;background:linear-gradient(#102b227c,#102b2290),url('images/main.jpg') center/cover;color:white}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(42px,7vw,70px);margin:15px 0}h2{font-size:34px;color:var(--green)}
+.hero p{font-size:17px;line-height:1.8}
+.intro{text-align:center;padding:55px 7% 25px}.intro p{color:#58635c;line-height:1.8}
+.gallery{padding:25px 6% 80px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;gap:15px}
+.photo{position:relative;overflow:hidden;background:#d9d4c8;cursor:pointer}.photo.tall{grid-row:span 2}.photo.wide{grid-column:span 2}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.photo:hover img{transform:scale(1.06)}
+.photo span{position:absolute;left:0;right:0;bottom:0;padding:35px 18px 16px;color:white;background:linear-gradient(transparent,#102b22c9);font-size:14px;font-weight:600}
+.lightbox{display:none;position:fixed;inset:0;background:#07140feF;z-index:10;align-items:center;justify-content:center;padding:25px}
+.lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:88vh;object-fit:contain}.close{position:absolute;right:25px;top:15px;color:white;font-size:40px;cursor:pointer;background:none;border:0}
+.last{text-align:center;background:var(--green);color:var(--cream);padding:60px 8%}.last h2{color:var(--cream)}.last p{line-height:1.8}
+.btn{display:inline-block;background:var(--gold);color:#172e25;text-decoration:none;padding:14px 24px;margin-top:15px;font-weight:700}
+footer{background:#102b22;color:#e9e3d6;padding:35px 9%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:750px){header{flex-direction:column}.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px;padding:20px 5% 55px}.photo.tall{grid-row:span 1}.photo.wide{grid-column:span 2}}
+@media(max-width:430px){.gallery{grid-template-columns:1fr;grid-auto-rows:230px}.photo.wide{grid-column:span 1}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">CABANA BELVEDERE</a>
+<nav><a href="index.html">Acasă</a><a href="despre.html">Despre</a><a href="facilitati.html">Facilități</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a></nav>
+</header>
+
+<div class="hero">
+<div class="eyebrow">Imagini de la cabană</div>
+<h1>Galeria Belvedere</h1>
+<p>Descoperă câteva dintre spațiile în care te poți bucura de timpul petrecut aici.</p>
+</div>
+
+<div class="intro">
+<div class="eyebrow">Vezi. Descoperă. Relaxează-te.</div>
+<h2>Un mic tur în imagini</h2>
+<p>Apasă pe orice fotografie pentru a o vedea la dimensiune mai mare.</p>
+</div>
+
+<div class="gallery">
+<div class="photo wide" onclick="showPhoto(this)"><img src="images/main.jpg" alt="Cabana Belvedere"><span>Cabana Belvedere</span></div>
+<div class="photo" onclick="showPhoto(this)"><img src="images/terasa.jpg" alt="Terasă"><span>Terasa</span></div>
+<div class="photo tall" onclick="showPhoto(this)"><img src="images/semineu.jpg" alt="Șemineu"><span>Șemineul</span></div>
+<div class="photo" onclick="showPhoto(this)"><img src="images/bucatarie.jpg" alt="Bucătărie"><span>Bucătăria</span></div>
+<div class="photo" onclick="showPhoto(this)"><img src="images/gratar.jpg" alt="Grătar"><span>Zona de grătar</span></div>
+<div class="photo wide" onclick="showPhoto(this)"><img src="images/parcare.jpg" alt="Parcare"><span>Parcarea</span></div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="hidePhoto()">
+<button class="close" aria-label="Închide" onclick="hidePhoto()">×</button>
+<img id="largePhoto" src="" alt="Fotografie mărită">
+</div>
+
+<div class="last">
+<div class="eyebrow">Vino să descoperi locul</div>
+<h2>Următoarea amintire poate fi a ta.</h2>
+<p>Verifică disponibilitatea și planifică-ți șederea la Cabana Belvedere.</p>
+<a class="btn" href="index.html#calendar-section">Verifică calendarul</a>
+</div>
+
+<footer><span>© Cabana Belvedere</span><span>Momente frumoase, păstrate în imagini.</span><a href="contact.html" style="color:#e9e3d6">Contact</a></footer>
+
+<script>
+function showPhoto(element){
+const image=element.querySelector('img');
+document.getElementById('largePhoto').src=image.src;
+document.getElementById('largePhoto').alt=image.alt;
+document.getElementById('lightbox').classList.add('open');
+}
+function hidePhoto(){
+document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown',function(event){
+if(event.key==='Escape')hidePhoto();
+});
+</script>
+</body>
+</html>

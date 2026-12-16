@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Despre noi | Cabana Belvedere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#183d32;--green2:#245744;--cream:#f6f2e9;--gold:#bd995b;--ink:#26342d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{background:var(--green);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{color:#fff;text-decoration:none;font-family:'Playfair Display',serif;font-size:25px}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#f6f2e9;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+.hero{min-height:440px;background:linear-gradient(90deg,rgba(12,35,27,.76),rgba(12,35,27,.12)),url('images/main.jpg') center/cover;display:flex;align-items:center;padding:70px 9%;color:white}
+.hero div{max-width:650px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:15px 0}h2{font-size:clamp(30px,4vw,46px);color:var(--green);margin:0 0 20px}
+.hero p{font-size:18px;line-height:1.8;max-width:560px}
+section{padding:80px 9%}.intro{max-width:850px;margin:auto;text-align:center}.intro p,.copy p{font-size:16px;line-height:1.9;color:#58635c}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.split img{width:100%;height:420px;object-fit:cover;border-radius:4px}
+.quote{background:var(--green);color:var(--cream);text-align:center;padding:70px 10%;font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,38px);line-height:1.5}
+.btn{display:inline-block;background:var(--gold);color:#172e25;text-decoration:none;padding:14px 24px;margin-top:15px;font-weight:700;border-radius:2px}
+footer{background:#102b22;color:#e9e3d6;padding:35px 9%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:700px){header{flex-direction:column}.split{grid-template-columns:1fr}.split img{height:300px}section{padding:55px 7%}.hero{min-height:390px;padding:55px 7%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">CABANA BELVEDERE</a>
+<nav>
+<a href="index.html">Acasă</a><a href="despre.html">Despre</a><a href="facilitati.html">Facilități</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="hero">
+<div>
+<div class="eyebrow">Bine ai venit la Belvedere</div>
+<h1>Un loc în care<br>te reconectezi cu natura.</h1>
+<p>Lasă agitația deoparte și bucură-te de liniște, aer curat și momente petrecute alături de cei dragi.</p>
+<a class="btn" href="index.html#calendar-section">Verifică disponibilitatea</a>
+</div>
+</div>
+
+<section>
+<div class="intro">
+<div class="eyebrow">Povestea noastră</div>
+<h2>Mai mult decât un loc de cazare</h2>
+<p>Cabana Belvedere este locul potrivit pentru o pauză de la ritmul agitat al zilelor obișnuite. Ne dorim ca fiecare oaspete să se simtă binevenit, să se bucure de timpul petrecut aici și să plece cu amintiri frumoase.</p>
+<p>Fie că vii pentru un weekend relaxant, pentru timp cu familia sau pentru o întâlnire cu prietenii, aici ai ocazia să încetinești ritmul și să te bucuri de lucrurile simple.</p>
+</div>
+</section>
+
+<section class="split">
+<img src="images/main.jpg" alt="Cabana Belvedere">
+<div class="copy">
+<div class="eyebrow">Timp pentru tine</div>
+<h2>Natura îți oferă ritmul potrivit</h2>
+<p>Dimineți liniștite, seri petrecute la povești și clipe în care nu trebuie să te grăbești nicăieri. Acestea sunt lucrurile care fac o escapadă memorabilă.</p>
+<p>Am pregătit spațiul astfel încât să te poți bucura de confort și de timpul petrecut împreună cu oamenii importanți din viața ta.</p>
+<a class="btn" href="facilitati.html">Descoperă facilitățile</a>
+</div>
+</section>
+
+<div class="quote">„Uneori, tot ce ai nevoie este să schimbi priveliștea și să-ți dai timp să respiri.”</div>
+
+<section class="intro">
+<div class="eyebrow">Planifică-ți escapada</div>
+<h2>Te așteptăm la Cabana Belvedere</h2>
+<p>Alege perioada dorită și verifică disponibilitatea direct în calendarul nostru.</p>
+<a class="btn" href="index.html#calendar-section">Vezi calendarul</a>
+</section>
+
+<footer><span>© Cabana Belvedere</span><span>Un loc pentru liniște și momente frumoase.</span><a href="contact.html" style="color:#e9e3d6">Contact</a></footer>
+</body>
+</html>

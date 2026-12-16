@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilități | Cabana Belvedere</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#183d32;--green2:#245744;--cream:#f6f2e9;--gold:#bd995b;--ink:#26342d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{background:var(--green);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{color:white;text-decoration:none;font:25px 'Playfair Display',serif}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--cream);text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+.hero{padding:85px 8%;background:linear-gradient(90deg,rgba(12,35,27,.78),rgba(12,35,27,.18)),url('images/terasa.jpg') center/cover;color:white}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(42px,7vw,72px);margin:15px 0}h2{font-size:clamp(30px,4vw,44px);color:var(--green);margin:0 0 15px}
+.hero p{font-size:18px;line-height:1.8;max-width:600px}
+.intro{text-align:center;padding:65px 8% 35px}.intro p{max-width:720px;margin:0 auto;color:#58635c;line-height:1.8}
+.grid{padding:35px 8% 85px;display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 10px 30px #183d3210}.card img{width:100%;height:290px;object-fit:cover;display:block}
+.card div{padding:25px 27px}.card h3{font-size:27px;color:var(--green);margin:0 0 10px}.card p{color:#58635c;line-height:1.8;margin:0}
+.last{background:var(--green);color:var(--cream);text-align:center;padding:65px 8%}.last h2{color:var(--cream)}.last p{line-height:1.8}
+.btn{display:inline-block;background:var(--gold);color:#172e25;text-decoration:none;padding:14px 24px;margin-top:15px;font-weight:700}
+footer{background:#102b22;color:#e9e3d6;padding:35px 9%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:700px){header{flex-direction:column}.grid{grid-template-columns:1fr;padding:25px 6% 60px}.card img{height:240px}.hero{padding:65px 7%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">CABANA BELVEDERE</a>
+<nav><a href="index.html">Acasă</a><a href="despre.html">Despre</a><a href="facilitati.html">Facilități</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a></nav>
+</header>
+
+<div class="hero">
+<div class="eyebrow">Confort și relaxare</div>
+<h1>Tot ce ai nevoie<br>pentru o ședere plăcută.</h1>
+<p>Descoperă spațiile pregătite pentru momente de relaxare, mese împreună și seri petrecute în aer liber.</p>
+</div>
+
+<div class="intro">
+<div class="eyebrow">Facilitățile cabanei</div>
+<h2>Locul tău de relaxare</h2>
+<p>Am adunat într-un singur loc facilitățile cabanei. Explorează fotografiile și descoperă spațiile pe care le poți folosi pe durata șederii.</p>
+</div>
+
+<div class="grid">
+<article class="card">
+<img src="images/semineu.jpg" alt="Șemineu">
+<div><h3>Șemineu</h3><p>Un colț primitor pentru seri liniștite și momente de relaxare în interior.</p></div>
+</article>
+<article class="card">
+<img src="images/bucatarie.jpg" alt="Bucătărie">
+<div><h3>Bucătărie</h3><p>Un spațiu în care poți pregăti mesele și te poți bucura de timpul petrecut împreună.</p></div>
+</article>
+<article class="card">
+<img src="images/gratar.jpg" alt="Grătar">
+<div><h3>Grătar</h3><p>Un motiv în plus să petreci timp afară, la o masă pregătită alături de cei dragi.</p></div>
+</article>
+<article class="card">
+<img src="images/terasa.jpg" alt="Terasă">
+<div><h3>Terasă</h3><p>Un loc potrivit pentru cafeaua de dimineață și pentru clipele petrecute în aer liber.</p></div>
+</article>
+<article class="card">
+<img src="images/parcare.jpg" alt="Parcare">
+<div><h3>Parcare</h3><p>Un spațiu dedicat parcării, pentru un plus de comoditate la sosire.</p></div>
+</article>
+</div>
+
+<div class="last">
+<div class="eyebrow">Următorul pas</div>
+<h2>Ți-ai găsit locul de relaxare?</h2>
+<p>Verifică zilele disponibile și începe să-ți planifici șederea.</p>
+<a class="btn" href="index.html#calendar-section">Verifică disponibilitatea</a>
+</div>
+
+<footer><span>© Cabana Belvedere</span><span>Confort, natură și relaxare.</span><a href="contact.html" style="color:#e9e3d6">Contact</a></footer>
+</body>
+</html>
