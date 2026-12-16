@@ -494,11 +494,13 @@ h2{
 .legend .busy:before{background:var(--red-light)}
 
 .booking-search{
-  display:flex;
-  justify-content:center;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
   gap:12px;
-  flex-wrap:wrap;
-  margin:20px auto;
+  width:calc(100% - 16px);
+  margin-left:16px;
+  margin-right:0;
 }
 
 .booking-search label{
