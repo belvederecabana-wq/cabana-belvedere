@@ -630,10 +630,10 @@ button:disabled{cursor:wait;opacity:.7}
   }
 
   .header-badge{
-    width:650px;
-    height:650px;
+    width:550px;
+    height:550px;
     top:50%;
-    margin-top:20px;
+    margin-top:40px;
   }
 
   #public-nav{align-items:center;gap:4px}
@@ -683,19 +683,74 @@ button:disabled{cursor:wait;opacity:.7}
   .gallery{grid-template-columns:1fr;gap:12px}
   .gallery img{height:230px}
 
-  .calendar-wrap{padding:10px}
-  .calendar-grid{gap:4px}
+  .calendar-wrap{
+  padding:10px 8px;
+  width:100%;
+  overflow:hidden;
+}
 
-  .day{min-height:42px;font-size:clamp(14px,4vw,17px);border-width:1px;border-radius:5px}
-  .weekday{font-size:12px;padding:8px 0}
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px;
+  width:100%;
+}
+
+.calendar-grid .day,
+.calendar-grid .weekday{
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding-left:0;
+  padding-right:0;
+  text-align:center;
+  justify-self:stretch;
+}
+
+.day{
+  min-height:42px;
+  font-size:clamp(14px,4vw,17px);
+  border-width:1px;
+  border-radius:5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.weekday{
+  font-size:12px;
+  padding-top:8px;
+  padding-bottom:8px;
+}
 
   .calendar-head button{padding:8px 13px;font-size:21px}
   .calendar-head h3{font-size:17px}
   .legend{gap:14px;font-size:13px}
 
-  .booking-search{flex-direction:column;align-items:stretch}
-  .booking-search label{width:100%}
-  .booking-search input{width:100%}
+ .booking-search{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:8px;
+  width:100%;
+}
+
+.booking-search label{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  width:100%;
+  font-size:13px;
+  gap:6px;
+}
+
+.booking-search input{
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:9px 5px;
+  font-size:13px;
+}
 
   .admin-controls{margin:15px 0}
   .admin-controls .btn{flex:1 1 100%}
