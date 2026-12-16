@@ -977,86 +977,93 @@ header:not(.scrolled) nav a{
     display:none !important;
   }
 }
-  /* FACILITATI - 3 PE RAND, CARDURI PATRATE */
-@media(max-width:600px){
 
-  .features{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:9px !important;
-    width:100%;
-  }
 
-  .feature{
-    aspect-ratio:1 / 1;
-    width:100%;
-    height:auto !important;
-    min-height:0 !important;
-    padding:7px 4px !important;
-    border-radius:12px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-  }
+/* FACILITATI: TOATE CARDURILE AU FOTOGRAFII SI SE POT DESCHIDE */
+.feature{cursor:pointer}
+.feature-details img{cursor:zoom-in}
 
-  .feature-icon{
-    font-size:23px !important;
-    line-height:1.2;
-    margin-bottom:5px;
-  }
-
-  .feature h3{
-    font-size:12px !important;
-    line-height:1.2;
-    margin:3px 0 !important;
-    overflow-wrap:anywhere;
-  }
-
-  .feature p{
-    display:none;
-  }
-
-  .feature-static{
-    cursor:default;
-  }
-
-  .feature-static::before{
-    display:none;
-  }
-
-  .feature-static h3,
-  .feature-static .feature-icon{
-    color:white;
-    text-shadow:0 2px 6px rgba(0,0,0,.8);
-  }
-}
-
-/* CARDURI NOI PE PC */
-.feature-static{
-  cursor:default;
-}
-
-.feature-static:hover{
-  transform:none;
-}
-  /* BUTON X PERFECT ROTUND */
+/* BUTON X PERFECT ROTUND */
 .facility-lightbox-close{
-  width:46px !important;
-  height:46px !important;
-  min-width:46px !important;
-  min-height:46px !important;
-  aspect-ratio:1 / 1;
+  width:48px !important;
+  height:48px !important;
+  min-width:48px !important;
+  max-width:48px !important;
+  min-height:48px !important;
+  max-height:48px !important;
   padding:0 !important;
+  aspect-ratio:1 / 1;
   display:flex !important;
   align-items:center;
   justify-content:center;
   border-radius:50% !important;
   box-sizing:border-box;
   line-height:1 !important;
-  font-size:30px;
-  appearance:none;
-  -webkit-appearance:none;
+  flex:0 0 48px;
 }
+
+/* TELEFON: 3 CARDURI PE RAND, PATRATE, CU FOTOGRAFIE DISCRETA */
+@media(max-width:600px){
+  .features{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:9px !important;
+    width:100%;
+  }
+  .feature{
+    position:relative;
+    isolation:isolate;
+    aspect-ratio:1 / 1;
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    padding:7px 4px !important;
+    border-radius:13px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:var(--green);
+  }
+  .feature::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:linear-gradient(rgba(24,61,50,.52),rgba(24,61,50,.52)),var(--facility-bg);
+    background-size:cover;
+    background-position:center;
+    opacity:1;
+    transition:filter .25s ease;
+  }
+  .feature:active::before{filter:brightness(1.2)}
+  .feature > *{position:relative;z-index:1}
+  .feature-icon{
+    font-size:clamp(18px,5vw,24px) !important;
+    line-height:1.15;
+    margin-bottom:4px;
+    color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,.8);
+  }
+  .feature h3{
+    color:#fff !important;
+    font-size:clamp(10px,3.15vw,13px) !important;
+    line-height:1.16;
+    margin:3px 0 !important;
+    overflow-wrap:anywhere;
+    text-shadow:0 2px 6px rgba(0,0,0,.9);
+  }
+  .feature > p{display:none}
+  .feature-details{display:none !important}
+}
+
+@media(max-width:370px){
+  .features{gap:6px !important}
+  .feature{padding:5px 3px !important}
+  .feature h3{font-size:10px !important}
+}
+
 </style>
 </head>
 <body>
@@ -1111,97 +1118,170 @@ header:not(.scrolled) nav a{
         <span class="feature-icon">🔥</span><h3>Șemineu</h3>
         <p>Atmosferă caldă și primitoare.</p>
         <div class="feature-details"><div class="feature-details-inner">
-          <img
-  data-facility-image="images/semineu1.jpg"
-  src="/images/semineu1.jpg"
-  alt="Șemineul cabanei"
-  loading="lazy"
->
+          <img data-facility-image="images/semineu1.jpg"
+               src="/images/semineu1.jpg"
+               alt="Șemineul cabanei"
+               loading="lazy">
           <p>Bucură-te de atmosfera relaxantă a șemineului.</p>
         </div></div>
       </div>
-
       <div class="feature" tabindex="0" role="button" aria-expanded="false">
         <span class="feature-icon">🍽️</span><h3>Bucătărie</h3>
         <p>Posibilitatea de a pregăti mesele preferate.</p>
         <div class="feature-details"><div class="feature-details-inner">
-         <img data-facility-image="images/bucatarie1.jpg"
-     src="/images/bucatarie1.jpg"
-     alt="Bucătăria cabanei"
-     loading="lazy">
+          <img data-facility-image="images/bucatarie1.jpg"
+               src="/images/bucatarie1.jpg"
+               alt="Bucătăria cabanei"
+               loading="lazy">
           <p>Un spațiu pregătit pentru confortul tău.</p>
         </div></div>
       </div>
-
       <div class="feature" tabindex="0" role="button" aria-expanded="false">
         <span class="feature-icon">🍖</span><h3>Grătar</h3>
         <p>Momente plăcute în aer liber.</p>
         <div class="feature-details"><div class="feature-details-inner">
           <img data-facility-image="images/gratar1.jpg"
-     src="/images/gratar1.jpg"
-     alt="Grătarul cabanei"
-     loading="lazy">
+               src="/images/gratar1.jpg"
+               alt="Grătarul cabanei"
+               loading="lazy">
           <p>Momente frumoase alături de cei dragi.</p>
         </div></div>
       </div>
-
       <div class="feature" tabindex="0" role="button" aria-expanded="false">
         <span class="feature-icon">🌿</span><h3>Terasă</h3>
         <p>Relaxare și timp petrecut afară.</p>
         <div class="feature-details"><div class="feature-details-inner">
           <img data-facility-image="images/terasa1.jpg"
-     src="/images/terasa1.jpg"
-     alt="Terasa cabanei"
-     loading="lazy">
+               src="/images/terasa1.jpg"
+               alt="Terasa cabanei"
+               loading="lazy">
           <p>Relaxează-te și bucură-te de aerul curat.</p>
         </div></div>
       </div>
-
       <div class="feature" tabindex="0" role="button" aria-expanded="false">
         <span class="feature-icon">🚗</span><h3>Parcare</h3>
         <p>Parcare disponibilă pentru oaspeți.</p>
         <div class="feature-details"><div class="feature-details-inner">
           <img data-facility-image="images/parcare1.jpg"
-     src="/images/parcare1.jpg"
-     alt="Parcarea cabanei"
-     loading="lazy">
+               src="/images/parcare1.jpg"
+               alt="Parcarea cabanei"
+               loading="lazy">
           <p>Parcare pentru confortul și siguranța ta.</p>
         </div></div>
       </div>
-      <!-- FACILITATI NOI -->
-<div class="feature feature-static">
-  <span class="feature-icon">📺</span>
-  <h3>TV Smart</h3>
-</div>
-
-<div class="feature feature-static">
-  <span class="feature-icon">🧊</span>
-  <h3>Minifrigider</h3>
-</div>
-
-<div class="feature feature-static">
-  <span class="feature-icon">🪑</span>
-  <h3>Leagăn</h3>
-</div>
-
-<div class="feature feature-static">
-  <span class="feature-icon">🚿</span>
-  <h3>Baie cu cabină de duș</h3>
-</div>
-
-<div class="feature feature-static">
-  <span class="feature-icon">🛏️</span>
-  <h3>Pat matrimonial la etaj</h3>
-</div>
-
-<div class="feature feature-static">
-  <span class="feature-icon">🛋️</span>
-  <h3>Canapea extensibilă la parter</h3>
-</div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">📺</span><h3>TV Smart</h3>
+        <p>Divertisment și relaxare.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/tv-smart.jpg"
+               src="/images/tv-smart.jpg"
+               alt="Televizor Smart TV"
+               loading="lazy">
+          <p>Smart TV disponibil pentru oaspeți.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🧊</span><h3>Minifrigider</h3>
+        <p>Păstrează băuturile și alimentele la rece.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/minifrigider.jpg"
+               src="/images/minifrigider.jpg"
+               alt="Minifrigiderul cabanei"
+               loading="lazy">
+          <p>Minifrigider la dispoziția oaspeților.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🪑</span><h3>Leagăn</h3>
+        <p>Un loc plăcut pentru relaxare.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/leagan.jpg"
+               src="/images/leagan.jpg"
+               alt="Leagănul cabanei"
+               loading="lazy">
+          <p>Bucură-te de momente de relaxare.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🚿</span><h3>Baie cu cabină de duș</h3>
+        <p>Confort și funcționalitate.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/baie-dus.jpg"
+               src="/images/baie-dus.jpg"
+               alt="Baia cu cabină de duș"
+               loading="lazy">
+          <p>Baie dotată cu cabină de duș.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🛏️</span><h3>Pat matrimonial la etaj</h3>
+        <p>Spațiu confortabil pentru odihnă.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/pat-matrimonial-etaj.jpg"
+               src="/images/pat-matrimonial-etaj.jpg"
+               alt="Pat matrimonial la etaj"
+               loading="lazy">
+          <p>Pat matrimonial pentru un somn odihnitor.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🛋️</span><h3>Canapea extensibilă la parter</h3>
+        <p>Spațiu suplimentar pentru odihnă.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/canapea-extensibila.jpg"
+               src="/images/canapea-extensibila.jpg"
+               alt="Canapea extensibilă la parter"
+               loading="lazy">
+          <p>Canapea extensibilă la parter.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🛋️</span><h3>Zonă de relaxare</h3>
+        <p>Un spațiu dedicat timpului liber.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/relaxare.jpg"
+               src="/images/relaxare.jpg"
+               alt="Zona de relaxare"
+               loading="lazy">
+          <p>Zonă de relaxare pentru oaspeți.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🔥</span><h3>Disc pentru gătit</h3>
+        <p>Preparate gustoase în aer liber.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/disc.jpg"
+               src="/images/disc.jpg"
+               alt="Discul pentru gătit"
+               loading="lazy">
+          <p>Disc pentru preparate delicioase în aer liber.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🍽️</span><h3>Cuptor cu microunde</h3>
+        <p>Practic pentru încălzirea preparatelor.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/microunde.jpg"
+               src="/images/microunde.jpg"
+               alt="Cuptorul cu microunde"
+               loading="lazy">
+          <p>Cuptor cu microunde disponibil în bucătărie.</p>
+        </div></div>
+      </div>
+      <div class="feature" tabindex="0" role="button" aria-expanded="false">
+        <span class="feature-icon">🍴</span><h3>Veselă și tacâmuri</h3>
+        <p>Tot ce ai nevoie pentru servirea mesei.</p>
+        <div class="feature-details"><div class="feature-details-inner">
+          <img data-facility-image="images/vesela.jpg"
+               src="/images/vesela.jpg"
+               alt="Veselă și tacâmuri"
+               loading="lazy">
+          <p>Veselă și tacâmuri pentru oaspeți.</p>
+        </div></div>
+      </div>
     </div>
     <a class="btn" href="facilitati.html">Vezi toate facilitățile</a>
   </section>
-
   <section>
     <h2>Galerie</h2>
     <div class="gallery">
@@ -1446,31 +1526,12 @@ document.addEventListener("keydown",event=>{
     closeFacilityLightbox();
   }
 });
-  /* IMAGINI DE FUNDAL PENTRU CARDURILE DE PE TELEFON */
-const facilityBackgrounds = {
-  semineu: "images/semineu1.jpg",
-  bucatarie: "images/bucatarie1.jpg",
-  gratar: "images/gratar1.jpg",
-  terasa: "images/terasa1.jpg",
-  parcare: "images/parcare1.jpg"
-};
-
+/* IMAGINI DE FUNDAL PENTRU TOATE CARDURILE DE PE TELEFON */
 document.querySelectorAll(".feature").forEach(card=>{
-  const img = card.querySelector(".feature-details img");
+  const img = card.querySelector(".feature-details img[data-facility-image]");
   if(!img) return;
-
-  const key = img.dataset.facilityImage
-    .split("/")
-    .pop()
-    .replace("1.jpg","")
-    .replace(".jpg","");
-
-  if(facilityBackgrounds[key]){
-    card.style.setProperty(
-      "--facility-bg",
-      `url("/${facilityBackgrounds[key]}")`
-    );
-  }
+  const imagePath = img.dataset.facilityImage.replace(/^\/+/, "");
+  card.style.setProperty("--facility-bg", `url("/${imagePath}")`);
 });
 const $ = id => document.getElementById(id);
 const publicPage = $("public-page");
