@@ -64,6 +64,40 @@ header{
 
 .logo{display:none}
 
+/* SIGLA ESTE LINK CATRE PAGINA PRINCIPALA */
+.header-badge-link{display:contents}
+.header-badge{cursor:pointer;pointer-events:auto}
+
+/* BUTON RAPID CATRE PAGINA PRINCIPALA */
+.home-corner{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:2000;
+  width:50px;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;
+  color:#fff;
+  background:linear-gradient(135deg,#245744,#102a22);
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:27px;
+  font-weight:bold;
+  line-height:1;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.home-corner:hover{
+  transform:translateY(-3px);
+  background:var(--gold);
+  box-shadow:0 10px 24px rgba(0,0,0,.3);
+}
+.home-corner:active{transform:scale(.96)}
+
 .header-badge{
   position:absolute;
   left:50%;
@@ -750,6 +784,7 @@ button:disabled{cursor:wait;opacity:.7}
   .admin-controls .btn{flex:1 1 100%}
 
   .music-button{right:12px;bottom:12px;padding:11px 15px;font-size:12px}
+  .home-corner{left:12px;bottom:12px;width:44px;height:44px;font-size:24px}
 }
 
 /* TELEFOANE FOARTE INGUSTE */
@@ -1002,7 +1037,9 @@ header:not(.scrolled) nav a{
 
 <header id="site-header">
   <a class="logo" id="home-logo" href="/">CABANA BELVEDERE</a>
-  <img class="header-badge" src="images/sigla.png" alt="Sigla Cabana Belvedere">
+  <a class="header-badge-link" href="/" aria-label="Mergi la pagina principală">
+    <img class="header-badge" src="images/sigla.png" alt="Sigla Cabana Belvedere">
+  </a>
 
   <nav id="public-nav">
     <div class="nav-side nav-left">
@@ -1010,11 +1047,13 @@ header:not(.scrolled) nav a{
       <a href="#calendar-section">Calendar</a>
     </div>
     <div class="nav-side nav-right">
-      <a href="facilitati.html">Facilități</a>
+      <a href="facilitati.html">Galerie foto</a>
       <a href="contact.html">Contact</a>
     </div>
   </nav>
 </header>
+
+<a class="home-corner" href="/" aria-label="Înapoi la pagina principală" title="Pagina principală">↖</a>
 
 <audio id="background-music" src="muzica.mp3" loop preload="auto"></audio>
 
