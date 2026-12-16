@@ -793,6 +793,57 @@ button:disabled{cursor:wait;opacity:.7}
     animation-duration:.01ms!important;
   }
 }
+  /* ANTET TRANSPARENT LA SCROLL */
+header{
+  transition:background .5s ease, box-shadow .5s ease;
+}
+
+.header-badge{
+  transition:opacity .5s ease, filter .5s ease;
+}
+
+nav a{
+  transition:
+    opacity .5s ease,
+    background .5s ease,
+    border-color .5s ease,
+    box-shadow .5s ease,
+    transform .25s ease;
+}
+
+/* CAND COBORAM CU SCROLL */
+header.scrolled{
+  background:rgba(24,61,50,.08);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+
+/* SIGLA RAMANE MAI VIZIBILA */
+header.scrolled .header-badge{
+  opacity:.72;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.25));
+}
+
+/* BUTOANELE RAMAN MAI PRONUNTATE */
+header.scrolled nav a{
+  opacity:.85;
+  background:rgba(24,61,50,.48);
+  border-color:rgba(255,255,255,.25);
+  box-shadow:0 3px 9px rgba(0,0,0,.12);
+}
+
+/* LA REVENIREA SUS */
+header:not(.scrolled){
+  background:var(--green);
+  box-shadow:0 3px 16px rgba(0,0,0,.2);
+}
+
+header:not(.scrolled) .header-badge{
+  opacity:1;
+}
+
+header:not(.scrolled) nav a{
+  opacity:1;
+}
 </style>
 </head>
 <body>
