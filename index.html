@@ -919,6 +919,64 @@ header:not(.scrolled) nav a{
     right:10px;
   }
 }
+  /* FACILITATI - CARDURI FOTO PE TELEFON */
+@media (max-width:600px){
+
+  .feature{
+    position:relative;
+    min-height:155px !important;
+    height:155px !important;
+    overflow:hidden !important;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    isolation:isolate;
+    border-radius:16px;
+    background:var(--green);
+  }
+
+  /* Imaginea discretă din fundal */
+  .feature::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background-image:var(--facility-bg);
+    background-size:cover;
+    background-position:center;
+    opacity:.30;
+    transition:opacity .25s ease;
+  }
+
+  .feature:active::before{
+    opacity:.48;
+  }
+
+  .feature h3,
+  .feature p,
+  .feature-icon{
+    position:relative;
+    z-index:1;
+    color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,.8);
+  }
+
+  .feature h3{
+    font-size:19px;
+    margin:6px 0;
+  }
+
+  .feature p{
+    font-size:13px;
+    margin:3px 8px;
+  }
+
+  .feature-details{
+    display:none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1278,7 +1336,32 @@ document.addEventListener("keydown",event=>{
     closeFacilityLightbox();
   }
 });
-  
+  /* IMAGINI DE FUNDAL PENTRU CARDURILE DE PE TELEFON */
+const facilityBackgrounds = {
+  semineu: "images/semineu1.jpg",
+  bucatarie: "images/bucatarie1.jpg",
+  gratar: "images/gratar1.jpg",
+  terasa: "images/terasa1.jpg",
+  parcare: "images/parcare1.jpg"
+};
+
+document.querySelectorAll(".feature").forEach(card=>{
+  const img = card.querySelector(".feature-details img");
+  if(!img) return;
+
+  const key = img.dataset.facilityImage
+    .split("/")
+    .pop()
+    .replace("1.jpg","")
+    .replace(".jpg","");
+
+  if(facilityBackgrounds[key]){
+    card.style.setProperty(
+      "--facility-bg",
+      `url("/${facilityBackgrounds[key]}")`
+    );
+  }
+});
 const $ = id => document.getElementById(id);
 const publicPage = $("public-page");
 const adminPage = $("admin-page");
