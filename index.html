@@ -1217,29 +1217,7 @@ document.querySelectorAll("[data-facility-image]").forEach(img=>{
   img.src = "/" + imagePath.replace(/^\/+/, "");
 });
 
-document.querySelectorAll(".feature").forEach(card=>{
-  card.addEventListener("click",()=>{
-    const open = !card.classList.contains("open");
-
-    document.querySelectorAll(".feature").forEach(other=>{
-      other.classList.remove("open");
-      other.setAttribute("aria-expanded","false");
-    });
-
-    if(open){
-      card.classList.add("open");
-      card.setAttribute("aria-expanded","true");
-    }
-  });
-
-  card.addEventListener("keydown",event=>{
-    if(event.key==="Enter" || event.key===" "){
-      event.preventDefault();
-      card.click();
-    }
-  });
-});
-/* MARIRE POZE FACILITATI */
+  /* MARIRE POZE FACILITATI */
 const facilityLightbox = document.createElement("div");
 facilityLightbox.className = "facility-lightbox";
 
@@ -1257,45 +1235,50 @@ const lightboxClose = facilityLightbox.querySelector("button");
 
 function closeFacilityLightbox(){
   facilityLightbox.classList.remove("is-open");
-  lightboxImage.src = "";
+  lightboxImage.removeAttribute("src");
 }
 
-document.querySelectorAll(".feature-details img").forEach(img=>{
-  img.addEventListener("click",event=>{
-    event.stopPropagation();
+function openFacilityLightbox(card){
+  const img = card.querySelector(".feature-details img");
+  if(!img) return;
 
-    /* Închide panoul facilității */
-    const card = img.closest(".feature");
+  card.classList.remove("open");
+  card.setAttribute("aria-expanded","false");
 
-    if(card){
-      card.classList.remove("open");
-      card.setAttribute("aria-expanded","false");
+  lightboxImage.src = img.src;
+  lightboxImage.alt = img.alt || "Fotografie Cabana Belvedere";
+
+  facilityLightbox.classList.add("is-open");
+}
+
+document.querySelectorAll(".feature").forEach(card=>{
+  card.addEventListener("click",()=>{
+    openFacilityLightbox(card);
+  });
+
+  card.addEventListener("keydown",event=>{
+    if(event.key === "Enter" || event.key === " "){
+      event.preventDefault();
+      openFacilityLightbox(card);
     }
-
-    /* Deschide fotografia mărită */
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt || "Fotografie Cabana Belvedere";
-
-    facilityLightbox.classList.add("is-open");
   });
 });
 
-/* Închidere din buton */
 lightboxClose.addEventListener("click",closeFacilityLightbox);
+lightboxImage.addEventListener("click",closeFacilityLightbox);
 
-/* Închidere la apăsarea fundalului */
 facilityLightbox.addEventListener("click",event=>{
   if(event.target === facilityLightbox){
     closeFacilityLightbox();
   }
 });
 
-/* Închidere cu Escape */
 document.addEventListener("keydown",event=>{
   if(event.key === "Escape"){
     closeFacilityLightbox();
   }
 });
+  
 const $ = id => document.getElementById(id);
 const publicPage = $("public-page");
 const adminPage = $("admin-page");
