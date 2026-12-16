@@ -1150,16 +1150,9 @@ if(isAdmin){
 }
 
 /* IMAGINILE FACILITATILOR */
-const facilityImages = {
-  semineu:"images/semineu1.jpg",
-  bucatarie:"images/bucatarie1.jpg",
-  gratar:"images/gratar1.jpg",
-  terasa:"images/terasa1.jpg",
-  parcare:"images/parcare1.jpg"
-};
-
 document.querySelectorAll("[data-facility-image]").forEach(img=>{
-  img.src = facilityImages[img.dataset.facilityImage] || "";
+  const imagePath = img.dataset.facilityImage;
+  img.src = "/" + imagePath.replace(/^\/+/, "");
 });
 
 document.querySelectorAll(".feature").forEach(card=>{
