@@ -76,15 +76,15 @@ header.scrolled{
   top:50%;
   transform:translate(-50%,-50%);
   display:block;
-  width:1200px;
-  height:1200px;
+  width:1100px;
+  height:1100px;
   max-width:none;
   object-fit:contain;
   border-radius:50%;
   z-index:1002;
   pointer-events:none;
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.38));
-  margin-top:140px;
+  margin-top:150px;
 }
 
 #public-nav{
@@ -793,7 +793,7 @@ button:disabled{cursor:wait;opacity:.7}
     animation-duration:.01ms!important;
   }
 }
-  /* ANTET TRANSPARENT LA SCROLL */
+ /* ANTET TRANSPARENT LA SCROLL */
 header{
   transition:background .5s ease, box-shadow .5s ease;
 }
@@ -811,27 +811,27 @@ nav a{
     transform .25s ease;
 }
 
-/* CAND COBORAM CU SCROLL */
+/* BARA DE SUS */
 header.scrolled{
-  background:rgba(24,61,50,.08);
-  box-shadow:0 2px 8px rgba(0,0,0,.04);
+  background:rgba(24,61,50,.18);
+  box-shadow:0 2px 10px rgba(0,0,0,.10);
 }
 
-/* SIGLA RAMANE MAI VIZIBILA */
+/* SIGLA */
 header.scrolled .header-badge{
-  opacity:.72;
-  filter:drop-shadow(0 5px 12px rgba(0,0,0,.25));
+  opacity:.65;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.3));
 }
 
-/* BUTOANELE RAMAN MAI PRONUNTATE */
+/* BUTOANE */
 header.scrolled nav a{
-  opacity:.85;
-  background:rgba(24,61,50,.48);
-  border-color:rgba(255,255,255,.25);
-  box-shadow:0 3px 9px rgba(0,0,0,.12);
+  opacity:.50;
+  background:rgba(24,61,50,.35);
+  border-color:rgba(255,255,255,.18);
+  box-shadow:0 3px 8px rgba(0,0,0,.10);
 }
 
-/* LA REVENIREA SUS */
+/* ASPECT NORMAL CAND REVENIM SUS */
 header:not(.scrolled){
   background:var(--green);
   box-shadow:0 3px 16px rgba(0,0,0,.2);
@@ -843,6 +843,20 @@ header:not(.scrolled) .header-badge{
 
 header:not(.scrolled) nav a{
   opacity:1;
+}
+
+  /* BUTOANE MAI LATE PE PC SI LAPTOP */
+@media(min-width:951px){
+  .nav-side{
+    width:44%;
+    gap:clamp(20px,3vw,45px);
+  }
+
+  nav a{
+    min-width:150px;
+    padding:15px 32px;
+    font-size:16px;
+  }
 }
 </style>
 </head>
