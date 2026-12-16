@@ -21,30 +21,34 @@
 
 *{box-sizing:border-box}
 
-html,body{
+html{
   width:100%;
   max-width:100%;
-  overflow-x:hidden;
-  overscroll-behavior-x:none;
-}
-
-html{
+  overflow-x:clip;
   scroll-behavior:smooth;
-  scroll-padding-top:130px;
+  scroll-padding-top:145px;
 }
 
 body{
   position:relative;
+  width:100%;
+  max-width:100%;
   margin:0;
+  padding-top:125px;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
   font-family:Georgia,serif;
   background:var(--cream);
   color:#26352e;
 }
-/* ANTET CU SIGLA FOARTE MARE */
+
+/* ANTET FIXAT PERMANENT */
 header{
-  position:sticky;
+  position:fixed;
   top:0;
-  z-index:1000;
+  left:0;
+  width:100%;
+  height:125px;
   min-height:125px;
   padding:12px clamp(15px,4vw,65px);
   display:flex;
@@ -53,21 +57,18 @@ header{
   gap:20px;
   background:var(--green);
   color:white;
+  z-index:1000;
   overflow:visible;
   isolation:isolate;
-  transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease;
+  box-shadow:0 3px 16px rgba(0,0,0,.2);
 }
 
 header.scrolled{
-  background:rgba(24,61,50,.22);
-  -webkit-backdrop-filter:blur(9px);
-  backdrop-filter:blur(9px);
-  box-shadow:0 3px 16px rgba(0,0,0,.18);
+  background:var(--green);
+  box-shadow:0 3px 16px rgba(0,0,0,.25);
 }
 
-.logo{
-  display:none;
-}
+.logo{display:none}
 
 .header-badge{
   position:absolute;
@@ -122,7 +123,7 @@ nav a{
   border-radius:30px;
   background:rgba(255,255,255,.08);
   box-shadow:0 3px 9px rgba(0,0,0,.15);
-  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
 }
 
 nav a:hover{
@@ -138,9 +139,7 @@ header.scrolled nav a{
   box-shadow:0 4px 12px rgba(0,0,0,.2);
 }
 
-header.scrolled nav a:hover{
-  background:var(--gold);
-}
+header.scrolled nav a:hover{background:var(--gold)}
 
 /* BUTOANE */
 .btn{
@@ -170,20 +169,11 @@ header.scrolled nav a:hover{
   box-shadow:0 10px 24px rgba(0,0,0,.3);
 }
 
-.btn:active{
-  transform:translateY(-1px);
-  box-shadow:0 3px 8px rgba(0,0,0,.2);
-}
+.btn:active{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.btn-green{background:linear-gradient(135deg,#245744,#183d32)}
+button{-webkit-tap-highlight-color:transparent}
 
-.btn-green{
-  background:linear-gradient(135deg,#245744,#183d32);
-}
-
-button{
-  -webkit-tap-highlight-color:transparent;
-}
-
-/* BUTON MUZICA */
+/* MUZICA */
 .music-button{
   position:fixed;
   right:20px;
@@ -212,7 +202,6 @@ button{
 }
 
 .music-button:active{transform:scale(.97)}
-
 .music-icon{font-size:19px}
 
 /* FOTOGRAFIE PRINCIPALA */
@@ -378,6 +367,7 @@ h2{
   box-shadow:0 12px 25px rgba(0,0,0,.2);
 }
 
+/* CALENDAR */
 #calendar-section{background:#fff}
 
 .calendar-wrap{
@@ -451,24 +441,9 @@ h2{
   transition:transform .15s,box-shadow .15s,background .15s;
 }
 
-.day.available{
-  background:var(--free-light);
-  color:#235c31;
-  border:2px solid var(--free);
-}
-
-.day.booked{
-  background:var(--red-light);
-  color:#fff;
-  border:2px solid var(--red);
-}
-
-.day.in-range:not(.booked){
-  background:#f3e5c7;
-  color:#59451f;
-  border:2px solid var(--gold);
-  box-shadow:inset 0 0 0 1px var(--gold);
-}
+.day.available{background:var(--free-light);color:#235c31;border:2px solid var(--free)}
+.day.booked{background:var(--red-light);color:#fff;border:2px solid var(--red)}
+.day.in-range:not(.booked){background:#f3e5c7;color:#59451f;border:2px solid var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 
 .day.range-start:not(.booked),
 .day.range-end:not(.booked){
@@ -492,12 +467,7 @@ h2{
   outline:none!important;
 }
 
-.day.selected{
-  outline:3px solid var(--gold);
-  outline-offset:2px;
-  transform:scale(.96);
-}
-
+.day.selected{outline:3px solid var(--gold);outline-offset:2px;transform:scale(.96)}
 .day:disabled{opacity:1;cursor:default}
 .day:not(:disabled){cursor:pointer}
 
@@ -547,17 +517,10 @@ input,textarea{
   max-width:100%;
 }
 
-#availability-message{
-  font-weight:bold;
-  margin:15px;
-  line-height:1.5;
-}
+#availability-message{font-weight:bold;margin:15px;line-height:1.5}
 
-.contact{
-  background:var(--green);
-  color:white;
-}
-
+/* CONTACT SI ADMIN */
+.contact{background:var(--green);color:white}
 .contact h2{color:#fff}
 
 footer{
@@ -586,12 +549,7 @@ footer{
   margin:20px;
 }
 
-.admin-note{
-  font-size:14px;
-  color:#625f58;
-  line-height:1.6;
-}
-
+.admin-note{font-size:14px;color:#625f58;line-height:1.6}
 .hidden{display:none!important}
 .error{color:#a22}
 .success{color:#176b36}
@@ -627,49 +585,26 @@ footer{
   color:#26352e;
 }
 
-.booking-editor .advance-check{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.booking-editor .advance-check input{
-  width:19px;
-  height:19px;
-  margin:0;
-}
-
+.booking-editor .advance-check{display:flex;align-items:center;gap:10px}
+.booking-editor .advance-check input{width:19px;height:19px;margin:0}
 .booking-editor textarea{resize:vertical}
-
-#booking-date-label{
-  text-align:center;
-  font-weight:bold;
-  color:var(--green);
-}
-
-#admin-message{
-  margin:15px auto;
-  font-weight:bold;
-  text-align:center;
-  line-height:1.5;
-}
-
+#booking-date-label{text-align:center;font-weight:bold;color:var(--green)}
+#admin-message{margin:15px auto;font-weight:bold;text-align:center;line-height:1.5}
 #selected-count{font-weight:bold;text-align:center}
 button:disabled{cursor:wait;opacity:.7}
 
 /* TABLETA */
 @media(min-width:601px) and (max-width:950px){
+  body{padding-top:110px}
+
   header{
+    height:110px;
     min-height:110px;
     padding:10px 3%;
     gap:8px;
   }
 
-  .header-badge{
-    width:350px;
-    height:350px;
-  }
-
+  .header-badge{width:350px;height:350px}
   .nav-side{width:42%;gap:7px}
 
   nav a{
@@ -683,15 +618,16 @@ button:disabled{cursor:wait;opacity:.7}
 
 /* TELEFON */
 @media(max-width:600px){
-  html{scroll-padding-top:115px}
+  html{scroll-padding-top:105px}
+
+  body{padding-top:90px}
 
   header{
     min-height:90px;
     height:90px;
     padding:5px 9px;
     align-items:center;
-    
-}
+  }
 
   .header-badge{
     width:650px;
@@ -700,12 +636,8 @@ button:disabled{cursor:wait;opacity:.7}
     margin-top:20px;
   }
 
-  #public-nav{
-    align-items:center;
-    gap:4px;
-  }
+  #public-nav{align-items:center;gap:4px}
 
-  /* BUTOANELE STAU ORIZONTAL, DE O PARTE SI DE ALTA A SIGLEI */
   .nav-side{
     width:42%;
     display:flex;
@@ -729,112 +661,61 @@ button:disabled{cursor:wait;opacity:.7}
     box-shadow:0 2px 7px rgba(0,0,0,.2);
   }
 
-  header.scrolled nav a{
-    padding:7px 8px;
-  }
+  header.scrolled nav a{padding:7px 8px}
 
-  .hero{
-    min-height:78vh;
-    padding:35px 15px;
-  }
-
+  .hero{min-height:78vh;padding:35px 15px}
   .hero-inner{padding:10px}
 
-  .hero h1{
-    font-size:clamp(32px,9vw,43px);
-    line-height:1.15;
-  }
+  .hero h1{font-size:clamp(32px,9vw,43px);line-height:1.15}
+  .hero p{font-size:17px;line-height:1.5}
 
-  .hero p{
-    font-size:17px;
-    line-height:1.5;
-  }
-
-  .btn{
-    padding:12px 17px;
-    font-size:14px;
-    white-space:normal;
-    line-height:1.35;
-  }
+  .btn{padding:12px 17px;font-size:14px;white-space:normal;line-height:1.35}
 
   section{padding:42px 5%}
+  .intro{font-size:16px;line-height:1.7}
 
-  .intro{
-    font-size:16px;
-    line-height:1.7;
-  }
-
-  .features{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-  }
-
+  .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .feature{padding:18px 9px}
   .feature h3{font-size:17px}
   .feature p{font-size:14px}
   .feature-details img{height:125px}
 
-  .gallery{
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-
+  .gallery{grid-template-columns:1fr;gap:12px}
   .gallery img{height:230px}
 
   .calendar-wrap{padding:10px}
   .calendar-grid{gap:4px}
 
-  .day{
-    min-height:42px;
-    font-size:clamp(14px,4vw,17px);
-    border-width:1px;
-    border-radius:5px;
-  }
-
+  .day{min-height:42px;font-size:clamp(14px,4vw,17px);border-width:1px;border-radius:5px}
   .weekday{font-size:12px;padding:8px 0}
 
-  .calendar-head button{
-    padding:8px 13px;
-    font-size:21px;
-  }
-
+  .calendar-head button{padding:8px 13px;font-size:21px}
   .calendar-head h3{font-size:17px}
-
   .legend{gap:14px;font-size:13px}
 
-  .booking-search{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
+  .booking-search{flex-direction:column;align-items:stretch}
   .booking-search label{width:100%}
   .booking-search input{width:100%}
 
   .admin-controls{margin:15px 0}
   .admin-controls .btn{flex:1 1 100%}
 
-  .music-button{
-    right:12px;
-    bottom:12px;
-    padding:11px 15px;
-    font-size:12px;
-  }
+  .music-button{right:12px;bottom:12px;padding:11px 15px;font-size:12px}
 }
 
 /* TELEFOANE FOARTE INGUSTE */
 @media(max-width:370px){
+  body{padding-top:100px}
+
   header{
     min-height:100px;
+    height:100px;
     padding-left:6px;
     padding-right:6px;
   }
 
-  .header-badge{
-    width:225px;
-    height:225px;
-  }
+  .header-badge{width:225px;height:225px}
 
-  /* PASTRAM BUTOANELE PE ORIZONTALA SI PE ECRANE INGUSTE */
   .nav-side{
     width:43%;
     display:flex;
@@ -843,17 +724,11 @@ button:disabled{cursor:wait;opacity:.7}
     gap:3px;
   }
 
-  nav a{
-    font-size:9px;
-    padding:6px 5px;
-    min-height:31px;
-  }
-
+  nav a{font-size:9px;padding:6px 5px;min-height:31px}
   .features{gap:8px}
   .day{min-height:37px}
 }
 
-/* REDUCEREA ANIMATIILOR PENTRU UTILIZATORII CARE O PREFERA */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{
@@ -863,32 +738,24 @@ button:disabled{cursor:wait;opacity:.7}
 }
 </style>
 </head>
-
 <body>
 
 <header id="site-header">
   <a class="logo" id="home-logo" href="/">CABANA BELVEDERE</a>
-
-  <img
-    class="header-badge"
-    src="images/sigla.png"
-    alt="Sigla Cabana Belvedere"
-  >
+  <img class="header-badge" src="images/sigla.png" alt="Sigla Cabana Belvedere">
 
   <nav id="public-nav">
     <div class="nav-side nav-left">
       <a href="despre.html">Despre</a>
       <a href="#calendar-section">Calendar</a>
     </div>
-
     <div class="nav-side nav-right">
       <a href="facilitati.html">Facilități</a>
       <a href="contact.html">Contact</a>
     </div>
   </nav>
 </header>
-
-<!-- MUZICA DE FUNDAL -->
+  
 <audio id="background-music" src="muzica.mp3" loop preload="auto"></audio>
 
 <button class="music-button" id="music-toggle" type="button" aria-label="Pornește muzica">
@@ -899,7 +766,6 @@ button:disabled{cursor:wait;opacity:.7}
 <main id="public-page">
   <div class="hero">
     <img src="images/main.jpg" alt="Cabana Belvedere">
-
     <div class="hero-inner">
       <h1>Cabana Belvedere</h1>
       <p>Un loc special pentru relaxare, liniște și momente frumoase.</p>
@@ -1087,11 +953,10 @@ button:disabled{cursor:wait;opacity:.7}
 
 <footer>© 2026 Cabana Belvedere | Piatra Neamț</footer>
 
-<script>
 const API = "https://calendar.belvedere-cabana.workers.dev";
 const isAdmin = new URLSearchParams(location.search).has("admin");
 
-/* EFECTUL ANTETULUI LA SCROLL */
+/* EFECTUL ANTETULUI */
 const siteHeader = document.getElementById("site-header");
 
 function updateHeader(){
@@ -1105,7 +970,7 @@ function updateHeader(){
 window.addEventListener("scroll",updateHeader,{passive:true});
 updateHeader();
 
-/* MUZICA DE FUNDAL */
+/* MUZICA */
 const backgroundMusic = document.getElementById("background-music");
 const musicToggle = document.getElementById("music-toggle");
 const musicLabel = document.getElementById("music-label");
@@ -1118,12 +983,10 @@ musicToggle.addEventListener("click",async()=>{
     try{
       backgroundMusic.volume = 0.35;
       await backgroundMusic.play();
-
       musicPlaying = true;
       musicLabel.textContent = "Oprește muzica";
       musicIcon.textContent = "♫";
       musicToggle.setAttribute("aria-label","Oprește muzica");
-
     }catch(error){
       console.error("Redarea muzicii a eșuat:",error);
       musicLabel.textContent = "Nu s-a putut reda";
@@ -1144,7 +1007,6 @@ backgroundMusic.addEventListener("ended",()=>{
   musicIcon.textContent = "♫";
 });
 
-/* ASCUNDE BUTONUL MUZICAL DIN ADMIN */
 if(isAdmin){
   musicToggle.classList.add("hidden");
 }
@@ -1290,7 +1152,6 @@ function addWeekdays(container){
   });
 }
 
-/* CLASELE PERIOADEI SELECTATE */
 function getPublicRangeClass(key){
   const start = $("checkin").value;
   const end = $("checkout").value;
@@ -1359,7 +1220,6 @@ function renderAdminCalendar(){
     selectedDate ? "Zi selectată: "+formatDate(selectedDate) : "Nicio zi selectată.";
 }
 
-/* SELECTAREA PERIOADEI DIN CALENDAR */
 function selectPublicDate(date){
   const checkin = $("checkin");
   const checkout = $("checkout");
@@ -1613,7 +1473,7 @@ $("check-dates").addEventListener("click",()=>{
   }
 });
 
-/* ACTUALIZAREA SELECTIEI LA INTRODUCEREA MANUALĂ */
+/* ACTUALIZAREA SELECTIEI */
 $("checkin").addEventListener("change",()=>{
   const start = $("checkin").value;
   const end = $("checkout").value;
