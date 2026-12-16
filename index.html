@@ -21,19 +21,25 @@
 
 *{box-sizing:border-box}
 
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  overscroll-behavior-x:none;
+}
+
 html{
   scroll-behavior:smooth;
   scroll-padding-top:130px;
 }
 
 body{
+  position:relative;
   margin:0;
   font-family:Georgia,serif;
   background:var(--cream);
   color:#26352e;
-  overflow-x:hidden;
 }
-
 /* ANTET CU SIGLA FOARTE MARE */
 header{
   position:sticky;
